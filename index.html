@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Compare SheetTutor, Cell by Cell, The Work Gym and FormulaStreak by learning style, Excel features, assessment and access.">
+  <title>Excel learning sites compared</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="comparison.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body id="top">
+  <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="position:absolute">
+    <symbol id="icon-website" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+      <circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/>
+    </symbol>
+    <symbol id="icon-googlePlay" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round">
+      <path d="M5 3l15 9-15 9z M5 3l11 12 M5 21l11-12"/>
+    </symbol>
+    <symbol id="icon-appStore" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round">
+      <rect x="2" y="2" width="20" height="20" rx="4" stroke-width="1.5"/><path d="M7 17l6-11m-2 1 6 10M6 14h12"/>
+    </symbol>
+  </svg>
+  <a class="skip" href="#matrix">Skip to feature matrix</a>
+  <header class="masthead"><div class="wrap mast-inner">
+    <a class="brand" href="#top"><span class="mark" aria-hidden="true"></span>Excel Learning Comparison</a>
+    <nav aria-label="Page sections"><a href="#matrix">Feature matrix</a><a href="#pricing">Pricing</a><a href="#tradeoffs">Pros &amp; cons</a><a href="#lessons">Lesson samples</a></nav>
+  </div></header>
+  <main>
+    <div class="hero"><div class="wrap hero-inner">
+      <div><h1>Compare Excel<br>learning sites<span>.</span></h1>
+        <p>SheetTutor, Cell by Cell, The Work Gym and FormulaStreak all put a worksheet in your browser. See what each one helps you learn, how it teaches, and what you can try for free.</p>
+      </div>
+      <figure class="workbook" aria-label="An example worksheet sums paid orders in the East region.">
+        <div class="book-title"><span class="book-icon" aria-hidden="true">▦</span> Conditional sums <span class="book-ext">.xlsx</span></div>
+        <div class="formula"><i>ƒx</i><code>=SUMIFS(C2:C4,A2:A4,"East",B2:B4,"Paid")</code></div>
+        <table aria-label="Illustrative order data"><thead><tr><td></td><td>A</td><td>B</td><td>C</td></tr></thead><tbody>
+          <tr><th>1</th><td>Region</td><td>Status</td><td>Sales</td></tr>
+          <tr><th>2</th><td>East</td><td>Paid</td><td>120</td></tr>
+          <tr><th>3</th><td>West</td><td>Paid</td><td>80</td></tr>
+          <tr><th>4</th><td>East</td><td>Paid</td><td>45</td></tr>
+          <tr><th>5</th><td colspan="2">East · paid sales</td><td class="selection">165</td></tr>
+        </tbody></table>
+      </figure>
+    </div></div>
+    <div class="wrap">
+      <section id="matrix" aria-labelledby="matrix-title">
+        <div class="section-heading"><div><h2 id="matrix-title">Feature matrix</h2><p>Select a feature to see the evidence for each site.</p></div><small>Updated <time datetime="2026-11-29">29 Nov 2026</time></small></div>
+        <div class="toolbar"><label class="category">Topic <select id="category"><option value="">All topics</option></select></label>
+          <label class="toggle"><input type="checkbox" id="different">Different availability only</label><output id="count" aria-live="polite"></output></div>
+        <div class="table-scroll" role="region" aria-label="Feature comparison, scroll horizontally on small screens" tabindex="0">
+          <table id="comparison"><caption class="sr-only">Feature availability by Excel learning site</caption>
+            <thead><tr><th scope="col">Feature</th></tr></thead>
+            <tbody><tr id="site-links"><th scope="row">Links</th></tr></tbody>
+          </table>
+        </div>
+        <p id="empty" hidden>No features in this topic differ in availability. <button id="reset" type="button">Show all availability</button></p>
+        <p class="matrix-note">Each website links to its Excel learning resource. We could not verify an official Google Play or Apple App Store listing for any of the four.</p>
+        <p class="matrix-note"><strong>Reading the matrix.</strong> Yes means the feature is documented or observed. Limited means access or coverage is partial. No means an explicit exclusion or a feature absent from the reviewed worksheet. Unverified means the evidence was inconclusive.</p>
+        <noscript><p>Enable JavaScript to filter the feature matrix and open its evidence. The site reviews and lesson links below are available without it.</p></noscript>
+      </section>
+      <section id="pricing" aria-labelledby="pricing-title">
+        <div class="section-heading"><div><h2 id="pricing-title">What does it cost?</h2><p>Individual plans in US dollars. Annual and one-time prices show the full payment.</p></div><small>Checked <time datetime="2026-11-29">29 Nov 2026</time></small></div>
+        <div class="price-scroll" role="region" aria-label="Individual learning prices in US dollars, scroll horizontally on small screens" tabindex="0">
+          <table class="prices"><caption class="sr-only">Individual plans and published US dollar prices</caption>
+            <thead><tr><th scope="col">Site or plan</th><th scope="col">Free access</th><th scope="col">Monthly</th><th scope="col">Annual</th><th scope="col">One-time</th></tr></thead>
+            <tbody>
+              <tr><th scope="row"><a href="https://sheettutor.top/about">SheetTutor</a></th><td>Full course and workbooks</td><td colspan="3">Free</td></tr>
+              <tr><th scope="row"><a href="https://cellbycell.app/teachers">Cell by Cell</a></th><td>All lessons, puzzles and skills tests</td><td colspan="3">Free</td></tr>
+              <tr><th scope="row"><a href="https://theworkgym.com/pricing/">The Work Gym</a><span class="cell-note">One Course · choose Excel</span></th><td>First unit and skills test</td><td>$17.99</td><td>$54.99</td><td>$149.99 when offered</td></tr>
+              <tr><th scope="row"><a href="https://theworkgym.com/pricing/">The Work Gym</a><span class="cell-note">All Access · optional</span></th><td>First unit of each course</td><td>$29.99</td><td>$139.99</td><td>$349.99 when offered</td></tr>
+              <tr><th scope="row"><a href="https://formulastreak.com/pricing">FormulaStreak</a><span class="cell-note">Pro · advertised</span></th><td>First nine lessons, formula guides and placement test</td><td>$6</td><td>$40</td><td>$99</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="matrix-note"><strong>UK pricing.</strong> The Work Gym lists One Course at £17.99 monthly or £54.99 annually, and All Access at £29.99 monthly or £139.99 annually. Its UK lifetime offers are £149.99 and £349.99 respectively. One Course covers the full Excel course. <a href="https://theworkgym.com/api/billing/settings?country=GB">Regional rates</a></p>
+        <p class="matrix-note"><strong>FormulaStreak availability.</strong> Its pricing page advertises Pro at the dollar rates above, while its terms say sales have yet to open. Purchase availability is unconfirmed. <a href="https://formulastreak.com/terms">Provider terms</a></p>
+      </section>
+      <section id="tradeoffs" aria-labelledby="tradeoff-title">
+        <div class="section-heading"><div><h2 id="tradeoff-title">Pros &amp; cons</h2><p>Where each teaching approach earns its place, and where it asks you to compromise.</p></div></div>
+        <div class="reviews">
+          <article><h3>SheetTutor</h3><p class="fit">For understanding why a formula works.</p>
+            <h4>Strengths</h4><p>In the sales exercise, you decide which orders count before building the formula. A refund and a date just outside the window make you test your interpretation. Matching XLSX files let you take the problem into Excel.</p>
+            <h4>Trade-offs</h4><p>The guided activity leads you through the decisions in order. For a fresh attempt, switch to a checkpoint. Course progress stays on the device where you practiced.</p>
+            <p class="sources"><a href="https://sheettutor.top/tasks/sumifs-multiple-criteria/game">Guided exercise</a> · <a href="https://sheettutor.top/courses">Course checkpoints</a></p>
+          </article>
+          <article><h3>Cell by Cell</h3><p class="fit">For learning to diagnose a broken formula.</p>
+            <h4>Strengths</h4><p>Its lookup guide shows how an absent key, a trailing space and a number stored as text can all produce the same error. Small repair exercises let you change the data or formula and see the result.</p>
+            <h4>Trade-offs</h4><p>Some guided lessons reveal the entire formula for each task, including the advanced LAMBDA lesson. Use the skills test when you want to choose the formula yourself. The practice engine has a narrower scope than desktop Excel.</p>
+            <p class="sources"><a href="https://cellbycell.app/errors/na">Lookup repairs</a> · <a href="https://cellbycell.app/lesson/lambda-map-byrow">LAMBDA lesson</a></p>
+          </article>
+          <article><h3>The Work Gym</h3><p class="fit">For rehearsing workplace tasks under assessment.</p>
+            <h4>Strengths</h4><p>The placement test samples worksheet actions as well as formulas. Later practice asks you to keep cutoff ties and avoid double-counting overlapping groups, both easy mistakes in real reports.</p>
+            <h4>Trade-offs</h4><p>Continued access beyond the introductory unit is paid. The ten-task placement test stops advancing your level at the first missed level, so a gap in one area can outweigh strengths elsewhere.</p>
+            <p class="sources"><a href="https://theworkgym.com/excel/test/">Test and scoring</a> · <a href="https://theworkgym.com/excel/practice-assessment-review/">Advanced review</a></p>
+          </article>
+          <article><h3>FormulaStreak</h3><p class="fit">For building a daily formula-writing habit.</p>
+            <h4>Strengths</h4><p>A copied formula can work in the first row and fail in the next. The reference lesson shows how to spot that drift. FormulaStreak says its grader also changes the inputs to check whether your formula still works.</p>
+            <h4>Trade-offs</h4><p>The free course stops after basic functions. Lookups, conditional totals and the timed job-test pack require Pro. You can still try conditional sums in a free guide.</p>
+            <p class="sources"><a href="https://formulastreak.com/guides/absolute-references">Reference examples</a> · <a href="https://formulastreak.com/">How grading works</a> · <a href="https://formulastreak.com/pricing">Free and Pro access</a></p>
+          </article>
+        </div>
+      </section>
+      <section id="lessons" aria-labelledby="lesson-title">
+        <div class="section-heading"><div><h2 id="lesson-title">One skill, four lessons</h2><p>Try conditional sums on each site. Notice who decides the criteria and when you see the formula.</p></div></div>
+        <ol class="samples">
+          <li><div><b>SheetTutor</b><span>Choose the orders</span></div><p>Pick the paid East-region sales inside October, including a refund. Then build the formula from the rows you selected.</p><a href="https://sheettutor.top/tasks/sumifs-multiple-criteria/game">Try the activity</a></li>
+          <li><div><b>Cell by Cell</b><span>Change a worked example</span></div><p>Follow one rep’s sales in one region, then compare the range-and-criteria pairs with a total bounded by two amounts.</p><a href="https://cellbycell.app/functions/SUMIFS">Explore the examples</a></li>
+          <li><div><b>The Work Gym</b><span>Build a small report</span></div><p>After the East laptop example, write a total driven by two input cells so the reader can change the region and quarter. This lesson is in the paid course.</p><a href="https://theworkgym.com/excel/sumifs-countifs/">Read the lesson brief</a></li>
+          <li><div><b>FormulaStreak</b><span>Set a date cutoff</span></div><p>The free SUMIFS guide asks you to total order revenue from the date in K1 onward. Write the comparison using that cell so the same formula works when the cutoff changes.</p><a href="https://formulastreak.com/guides/sumifs">Try the free guide</a></li>
+        </ol>
+      </section>
+      <footer><p>Based on public lesson pages, exercise definitions and provider documentation reviewed on 28–29 November 2026. Assessments and paid courses were not completed end to end. The example worksheet at the top is illustrative.</p><a href="https://github.com/LaunchMenu/search-based-comparrison">Original LaunchMenu comparison</a></footer>
+    </div>
+  </main>
+</body></html>
