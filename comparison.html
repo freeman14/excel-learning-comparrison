@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Compare prices and features across four Excel learning sites.">
+  <title>Comparison | Excel Learning Comparison</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="comparison.js"></script>
+  <script defer src="formula-data.js"></script>
+  <script defer src="exercises/formula-editing.js"></script>
+  <script defer src="formula-comparison.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body class="comparison-page">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <a class="brand" href="index.html"><span class="mark" aria-hidden="true"></span>Excel Learning Comparison</a>
+    <nav aria-label="Main navigation"><a href="index.html">Home</a><a href="comparison.html" aria-current="page">Comparison</a></nav>
+  </header>
+  <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="position:absolute">
+    <symbol id="icon-website" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+      <circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/>
+    </symbol>
+    <symbol id="icon-googlePlay" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round">
+      <path d="M5 3l15 9-15 9z M5 3l11 12 M5 21l11-12"/>
+    </symbol>
+    <symbol id="icon-appStore" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round">
+      <rect x="2" y="2" width="20" height="20" rx="4" stroke-width="1.5"/><path d="M7 17l6-11m-2 1 6 10M6 14h12"/>
+    </symbol>
+  </svg>
+  <main id="main" class="table-scroll" tabindex="0" aria-label="Excel learning site comparison">
+    <noscript>Enable JavaScript to view the comparison matrix.</noscript>
+    <table id="comparison">
+      <caption class="sr-only">Excel learning sites compared by feature</caption>
+      <thead><tr><th scope="col">Feature</th></tr></thead>
+      <tbody>
+        <tr id="site-links"><th scope="row">Links</th></tr>
+        <tr id="overall-rating"><th scope="row">Overall score<span class="cell-note">My hands-on review</span></th></tr>
+        <tr id="pricing"><th scope="row">Pricing<span class="cell-note">Individual plans<br>29 Nov 2026</span></th></tr>
+      </tbody>
+      <tbody id="formula-section">
+        <tr><th scope="rowgroup" colspan="5" class="group-title">Simulator &amp; formulas</th></tr>
+      </tbody>
+    </table>
+  </main>
+</body>
+</html>

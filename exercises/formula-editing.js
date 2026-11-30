@@ -1,0 +1,108 @@
+// Stable case IDs tie each observation to a gesture. A missing result means untested.
+const formulaEditingGroups = [
+  {
+    name: "Worksheet references",
+    setup: "Use plain cells. Start each edit in the formula bar of a cell outside the referenced ranges. Keep row 1 in view.",
+    cases: [
+      ["point", "Point to one cell", "Type =COUNTIF( and click A2.", "The draft reads =COUNTIF(A2 and editing continues."],
+      ["drag", "Drag a range", "Type =COUNTIF( and drag from A2 to A5.", "The draft reads =COUNTIF(A2:A5."],
+      ["column", "Click a column letter", "Type =COUNTIF( and click the A column letter.", "The draft reads =COUNTIF(A:A. Row 1 stays in view."],
+      ["row", "Click a row number", "Type =COUNTIF( and click row number 1.", "The draft reads =COUNTIF(1:1."],
+      ["double", "Double-click a reference", 'In =COUNTIF(A:A,"Jan"), double-click the colon in A:A in the formula bar.', "All three characters of A:A are selected."],
+      ["inside", "Insert before a closing parenthesis", "Type =COUNTIF(), move the caret left once, then drag from A2 to A5.", "The draft reads =COUNTIF(A2:A5)."],
+      ["replace", "Replace a selected argument", 'In =COUNTIF(A:A,"Jan"), highlight just A:A, then drag from B2 to B5.', 'The draft reads =COUNTIF(B2:B5,"Jan").'],
+      ["openReplace", "Replace the last reference in a draft", "Type =COUNTIF(A2:A5, highlight just A2:A5, then drag from A4 to B4.", "The draft reads =COUNTIF(A4:B4 with one range."],
+      ["middle", "Fill a middle argument", "Type =IF(1,,0), move the caret between the commas, then click B2.", "The draft reads =IF(1,B2,0)."],
+      ["lookup", "Pick both XLOOKUP arrays", 'Type =XLOOKUP("Jan", then click column A, type a comma and click column B.', 'The draft reads =XLOOKUP("Jan",A:A,B:B.'],
+      ["close", "Finish with Enter", 'Type =COUNTIF(A:A,"Jan" and press Enter. Reselect the formula cell.', 'The formula bar shows =COUNTIF(A:A,"Jan") with the closing parenthesis.']
+    ]
+  },
+  {
+    name: "Excel tables",
+    setup: "Make A1:B5 of the practice data a table named Sales with headers. Start growth cases with a fresh two-column table. For the last two cases, include an empty Amount column in the table before starting.",
+    cases: [
+      ["edge", "Point at a table header’s top edge", "Outside Sales, type =COUNTIF( and click once at the top edge of the Month header.", "The reference selects the four Month values as Sales[Month]."],
+      ["structuredDrag", "Drag a complete table column", "Outside Sales, type =COUNTIF( and drag from A2 to A5, excluding the header.", "The draft reads =COUNTIF(Sales[Month]."],
+      ["suggest", "Complete a table column name", "Outside Sales, type =SUM(Sales[ then U. Try accepting Units with Tab.", "The editor offers Units and inserts the column name."],
+      ["growDown", "Append a data row", "Enter Apr in A6. Check =ROWS(Sales[Month]) in a cell outside Sales.", "Sales contains five data rows."],
+      ["growHeader", "Append a header", "Enter Amount in C1. Check =COLUMNS(Sales[#All]) outside Sales.", "Sales contains three columns including Amount."],
+      ["growFormula", "Append a column with a formula", "Leave C1 blank and enter =B2*20 in C2, directly beside Sales. Check =COLUMNS(Sales[#All]) outside Sales.", "Sales expands to three columns."],
+      ["currentRow", "Point within the current table row", "In the empty Amount cell C2 inside Sales, type =, click B2, then type *20.", "The formula uses the current row’s Units field, e.g. =[@Units]*20."],
+      ["fill", "Fill a calculated column", "In a fresh empty Amount column inside Sales, type = in C2, click B2, type *20 and press Enter once. Inspect C2:C5 and the formula in C3.", "The four rows show 40, 60, 80 and 100, each calculated from its own Units value."]
+    ]
+  }
+];
+
+const formulaEditingRuns = {
+  "The Work Gym": {
+    date: "2026-11-30",
+    surface: "Excel playground",
+    engine: "Typing =SUM(Sales[Units]) returned 14. Pointing to the same data produced cell addresses.",
+    results: {
+      point: ["Pass", "=COUNTIF(A2"],
+      drag: ["Pass", "=COUNTIF(A2:A5"],
+      column: ["Fail", "Inserted A1:A1000 and scrolled to row 1000."],
+      row: ["Fail", "Inserted A1:Z1."],
+      double: ["Fail", "Only the colon was selected."],
+      inside: ["Pass", "=COUNTIF(A2:A5)"],
+      replace: ["Fail", "Focus moved to B2 and the formula bar showed B2’s value."],
+      openReplace: ["Fail", "The drag triggered “Problem with this formula”. The draft still contained A2:A5."],
+      middle: ["Pass", "=IF(1,B2,0)"],
+      lookup: ["Fail", '=XLOOKUP("Jan",A1:A1000,B1:B1000'],
+      close: ["Pass", '=COUNTIF(A:A,"Jan")'],
+      edge: ["Fail", "Inserted A1, the header cell."],
+      structuredDrag: ["Fail", "Inserted A2:A5."],
+      suggest: ["Fail", "SUM’s argument hint appeared. Units was never offered, and Tab left Sales[U incomplete."],
+      growDown: ["Pass", "ROWS(Sales[Month]) returned 5 after entering Apr."],
+      growHeader: ["Fail", "Amount appeared in C1. Sales still had two columns."],
+      growFormula: ["Fail", "C2 displayed 40. COLUMNS(Sales[#All]) still returned 2."],
+      currentRow: ["Fail", "=B2*20"],
+      fill: ["Fail", "C2 showed 40. C3:C5 stayed empty even with Amount already inside the table."]
+    }
+  },
+  "Cell by Cell": {
+    date: "2026-11-30",
+    surface: "Spreadsheet playground",
+    engine: "Typing =SUM(Sales[Units]) returned 14.",
+    results: {
+      point: ["Pass", "=COUNTIF(A2"],
+      drag: ["Pass", "=COUNTIF(A2:A5"],
+      column: ["Fail", "Editing ended. The name box showed A1:A40 and the formula bar showed the column heading."],
+      row: ["Fail", "Editing ended and the formula bar showed A1’s value."],
+      double: ["Fail", "Only the colon was selected."],
+      inside: ["Pass", "Moving the caret with the keyboard produced =COUNTIF(A2:A5). A separate learner run produced A2:A5=COUNTIF()."],
+      replace: ["Fail", '=COUNTIF(B2:B5A:A,"Jan")'],
+      openReplace: ["Fail", "=COUNTIF(A4:B4A2:A5"],
+      middle: ["Pass", "=IF(1,B2,0)"],
+      lookup: ["Fail", "Clicking column A left the editor at the lookup-array step."],
+      close: ["Pass", '=COUNTIF(A:A,"Jan")'],
+      edge: ["Fail", "Clicking the top edge inserted A1."],
+      structuredDrag: ["Pass", "Dragging the four data cells of the Order column inserted Table1[Order]."],
+      suggest: ["Fail", "The editor warned about a missing ]. Tab left Sales[U incomplete."],
+      growDown: ["Pass", "ROWS(Sales[Month]) returned 5."],
+      growHeader: ["Pass", "Amount gained a table filter and COLUMNS(Sales[#All]) returned 3."],
+      growFormula: ["Pass", "C1 became Column3. Sales had three columns and the formula filled down."],
+      currentRow: ["Pass", "=[@Units]*20"],
+      fill: ["Pass", "C2:C5 showed 40, 60, 80 and 100. C3 contained =[@Units]*20."]
+    }
+  },
+  FormulaStreak: {
+    date: "2026-11-30",
+    surface: "Your first formula · E2",
+    engine: "The tested lesson has a fixed grid and provides no command to create Sales. A typed table reference could not be checked here.",
+    unavailable: { "Excel tables": "The lesson grid has no Create Table command. Ctrl+T did not create a table." },
+    results: {
+      point: ["Pass", "=COUNTIF(A2"],
+      drag: ["Pass", "=COUNTIF(A2:A5"],
+      column: ["Fail", "The grid took focus at A1 and the formula editor closed."],
+      row: ["Fail", "The grid took focus at A1 and the formula editor closed."],
+      double: ["Fail", "Only the colon was selected."],
+      inside: ["Pass", "=COUNTIF(A2:A5)"],
+      replace: ["Pass", '=COUNTIF(B2:B5,"Jan")'],
+      openReplace: ["Pass", "=COUNTIF(A4:B4"],
+      middle: ["Pass", "=IF(1,B2,0)"],
+      lookup: ["Fail", "Clicking column A exited E2 before the lookup array could be inserted."],
+      close: ["Pass", '=COUNTIF(A:A,"Jan")']
+    }
+  }
+};
