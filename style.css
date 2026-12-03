@@ -45,7 +45,7 @@ nav a:hover, nav a[aria-current] { color: var(--green); border-color: currentCol
 .comparison-page .masthead { flex: none }
 .table-scroll { flex: 1; min-height: 0; overflow: auto }
 .table-scroll:focus-visible { outline-offset: -3px }
-#comparison { width: 100%; min-width: 56rem; table-layout: fixed; border-spacing: 0; font-size: .96rem }
+#comparison { width: 100%; min-width: 67rem; table-layout: fixed; border-spacing: 0; font-size: .96rem }
 #comparison th, #comparison td { text-align: left; padding: .75rem clamp(.75rem, 1.5vw, 1.5rem); border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); vertical-align: top }
 #comparison tr > :last-child { border-right: 0 }
 #comparison thead th { position: sticky; top: 0; z-index: 3; background: #203f33; color: white; padding-block: .95rem; font-weight: 600 }

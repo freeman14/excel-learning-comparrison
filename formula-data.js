@@ -1,4 +1,4 @@
-// Public worksheet engines, function references and lesson catalogues, checked 29 November 2026.
+// Public worksheet engines, function references and lesson catalogues.
 // Totals use the distinct names in Microsoft's alphabetical index. Extra names are searchable separately.
 const excelFunctionIndex = `ABS ACCRINT ACCRINTM ACOS ACOSH ACOT ACOTH ADDRESS AGGREGATE AMORDEGRC AMORLINC AND ARABIC AREAS
 ARRAYTOTEXT ASC ASIN ASINH ATAN ATAN2 ATANH AVEDEV AVERAGE AVERAGEA AVERAGEIF AVERAGEIFS BAHTTEXT BASE
@@ -527,6 +527,70 @@ VSTACK WEEKDAY WEEKNUM WORKDAY WORKDAY.INTL XLOOKUP XMATCH XOR YEAR YEARFRAC`,
       "/guides/text-function": "TEXT",
       "/guides/unique-sort": "SEQUENCE SORT SORTBY TAKE UNIQUE",
       "/guides/vlookup-vs-xlookup": "TRIM VLOOKUP XLOOKUP",
+    },
+  },
+  "Nail Excel": {
+    simulator: {
+      "Engine list": `ABS AND AVERAGE AVERAGEIF AVERAGEIFS CHOOSE CONCAT CONCATENATE COUNT COUNTA COUNTBLANK COUNTIF COUNTIFS
+DATE DATEDIF DAY EDATE EOMONTH EXACT FALSE FILTER FIND FV HLOOKUP HOUR IF IFERROR IFNA IFS INDEX INT IPMT IRR ISBLANK ISERROR
+ISNA ISNUMBER ISTEXT LAMBDA LARGE LEFT LEN LET LOWER MATCH MAX MAXIFS MEDIAN MID MIN MINIFS MINUTE MOD MONTH NA NETWORKDAYS NOT
+NOW NPER NPV OR PMT PPMT PROPER PV RANK.EQ RATE REPLACE RIGHT ROUND ROUNDDOWN ROUNDUP SEARCH SEQUENCE SMALL SORT SORTBY SUBSTITUTE
+SUM SUMIF SUMIFS SUMPRODUCT SWITCH TEXT TEXTJOIN TIME TODAY TRIM TRUE UNIQUE UPPER VALUE VLOOKUP WEEKDAY WORKDAY XIRR XLOOKUP
+XMATCH XNPV YEAR`,
+      "Unknown function": "PY",
+    },
+    lessons: {
+      "/learn/sum-in-one-keystroke": "SUM",
+      "/learn/sumif-add-what-matches": "SUMIF",
+      "/learn/average-min-max": "AVERAGE MAX MIN",
+      "/learn/sumifs-many-rules": "SUMIFS",
+      "/learn/averageif-averageifs": "AVERAGEIF AVERAGEIFS",
+      "/learn/count-counta-countblank": "COUNT COUNTA COUNTBLANK",
+      "/learn/countif": "COUNTIF",
+      "/learn/countifs": "COUNTIFS",
+      "/learn/if-two-outcomes": "IF",
+      "/learn/and-or-not": "AND NOT OR",
+      "/learn/iferror-ifna": "IFERROR IFNA",
+      "/learn/whats-in-the-cell": "ISBLANK ISNUMBER ISTEXT",
+      "/learn/vlookup-exact": "VLOOKUP",
+      "/learn/hlookup": "HLOOKUP",
+      "/learn/index-match-together": "INDEX MATCH",
+      "/learn/xlookup": "XLOOKUP",
+      "/learn/rounding": "ROUND ROUNDDOWN ROUNDUP",
+      "/learn/whole-numbers-remainders": "ABS INT MOD",
+      "/learn/middle-top-rank": "LARGE MEDIAN RANK.EQ SMALL",
+      "/learn/maxifs-minifs": "MAXIFS MINIFS",
+      "/learn/sumproduct": "SUMPRODUCT",
+      "/learn/left-right-mid": "LEFT MID RIGHT VALUE",
+      "/learn/length-and-case": "EXACT LEN LOWER PROPER UPPER",
+      "/learn/join-text": "CONCAT TEXTJOIN",
+      "/learn/find-and-search": "FIND SEARCH",
+      "/learn/substitute-replace": "REPLACE SUBSTITUTE",
+      "/learn/numbers-as-text": "TEXT",
+      "/learn/build-take-apart-dates": "DATE DAY MONTH YEAR",
+      "/learn/today-age-tenure": "DATEDIF TODAY",
+      "/learn/weekdays-workdays": "NETWORKDAYS WEEKDAY WORKDAY",
+      "/learn/month-ends-due-dates": "EDATE EOMONTH",
+      "/learn/dc-tidy-text": "TRIM",
+      "/learn/me-filter": "FILTER",
+      "/learn/me-sort-unique": "SORT SORTBY UNIQUE",
+      "/learn/me-xlookup-arrays": "XMATCH",
+      "/learn/me-let": "LET",
+      "/learn/me-lambda": "LAMBDA",
+      "/learn/fin-loans": "IPMT PMT PPMT",
+      "/learn/fin-time-value": "FV NPER PV RATE",
+      "/learn/fin-npv-irr": "IRR NPV",
+      "/learn/fin-xnpv-xirr": "XIRR XNPV",
+      "/learn/fin-model-links": "CHOOSE",
+    },
+    guides: {
+      "/sumif-practice": "SUMIF SUMIFS",
+      "/if-formula-practice": "IF IFS",
+      "/vlookup-practice": "VLOOKUP",
+      "/xlookup-practice": "XLOOKUP",
+      "/index-match-practice": "INDEX MATCH",
+      "/excel-let-function": "LET",
+      "/excel-lambda-function": "LAMBDA",
     },
   },
 };

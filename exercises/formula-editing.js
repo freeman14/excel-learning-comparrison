@@ -30,6 +30,13 @@ const formulaEditingGroups = [
       ["currentRow", "Point within the current table row", "In the empty Amount cell C2 inside Sales, type =, click B2, then type *20.", "The formula uses the current row’s Units field, e.g. =[@Units]*20."],
       ["fill", "Fill a calculated column", "In a fresh empty Amount column inside Sales, type = in C2, click B2, type *20 and press Enter once. Inspect C2:C5 and the formula in C3.", "The four rows show 40, 60, 80 and 100, each calculated from its own Units value."]
     ]
+  },
+  {
+    name: "Worksheet selection",
+    setup: "Use two adjacent rows with populated cells in each. Keep a populated row outside the selection as a control.",
+    cases: [
+      ["clearRows", "Clear multiple selected rows", "Select two whole rows. For a keyboard selection, focus a cell in the first row, press Shift+Space, then Shift+Down. Confirm both rows are selected and press Delete once.", "Every populated cell in the selected rows is cleared in place. The cells outside the selection keep their original contents."]
+    ]
   }
 ];
 
@@ -103,6 +110,39 @@ const formulaEditingRuns = {
       middle: ["Pass", "=IF(1,B2,0)"],
       lookup: ["Fail", "Clicking column A exited E2 before the lookup array could be inserted."],
       close: ["Pass", '=COUNTIF(A:A,"Jan")']
+    }
+  },
+  "Nail Excel": {
+    date: "2026-12-03",
+    surface: "SUMIF & SUMIFS practice · F2",
+    engine: 'In the Coffee Cart project, =SUM(Sales[Units]) was rejected with “Excel doesn’t understand "[" here.”',
+    unavailable: { "Excel tables": "The tested exercise and Coffee Cart project offer no Create Table command. Ctrl+T did not create a table in the project." },
+    results: {
+      point: ["Pass", "=COUNTIF(A2"],
+      drag: ["Pass", "=COUNTIF(A2:A5"],
+      column: ["Fail", "The grid took focus and the draft stayed at =COUNTIF(. Row 1 stayed in view."],
+      row: ["Fail", "The grid took focus and the draft stayed at =COUNTIF(."],
+      double: ["Fail", "Only the colon was selected."],
+      inside: ["Pass", "=COUNTIF(A2:A5)"],
+      replace: ["Fail", "The editor committed the original formula and selected B2. The formula bar showed Spring Launch."],
+      openReplace: ["Fail", "The editor tried to commit the original draft, showed a missing closing bracket error and selected A4."],
+      middle: ["Pass", "=IF(1,B2,0)"],
+      lookup: ["Fail", 'Clicking the column headers left the draft at =XLOOKUP("Jan", with no lookup arrays.'],
+      close: ["Fail", "Enter produced a missing closing bracket error. The cell kept the incomplete text and the formula bar was blank after reselecting it."]
+    }
+  }
+};
+
+// Follow-ups keep their own date and worksheet links.
+const formulaEditingFollowUps = {
+  clearRows: {
+    date: "2026-12-03",
+    results: {
+      "Cell by Cell": ["Pass", "Delete cleared A2:B3 in the selected rows. The values in A4:B4 stayed in place.", "Spreadsheet playground", cellByCell + "/playground"],
+      "The Work Gym": ["Pass", "Delete cleared A1:B2 in the selected rows. The values in A3:B3 stayed in place.", "Excel playground", workGym + "/playground/excel/"],
+      FormulaStreak: ["Pass", "Delete cleared A2:C3 in the selected rows. The values in A4:C4 stayed in place.", "Your first formula", formulaStreak + "/learn/first-formula"],
+      "Nail Excel": ["Fail", "Rows 2–3 were selected across all six columns. Delete left the sales values and the active cell E2 unchanged.", "Coffee Cart project", nailExcel + "/projects/coffee-cart"],
+      SheetTutor: ["Pass", "In Your turn, click row 2’s header and press Shift+Down. Delete cleared the order data and criteria in rows 2–3. The order data in row 4 stayed in place.", "SUMIFS worksheet practice", sheetTutor + "/tasks/sumifs-multiple-criteria/practice"]
     }
   }
 };

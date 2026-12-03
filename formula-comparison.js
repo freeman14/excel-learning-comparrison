@@ -46,6 +46,18 @@ const formulaProfiles = {
     registryUrl: formulaStreak + "/assets/sheet-xJ8oC_Tk.js",
     method: "We counted registered worksheet functions and special forms such as LAMBDA, including the callable TRUE() and FALSE(). ARRAYFORMULA and SPLIT are available as extra names outside the Excel index.",
     trainingNote: "The provider identifies 81 functions in its course reference. The count also includes functions named in lesson descriptions. Free guides have editable examples, including for some Pro lessons."
+  },
+  "Nail Excel": {
+    stars: 1, workspace: "Interactive exercise and project worksheets",
+    workspaceNote: "The starter drill uses Ctrl+Right (Cmd+Right on Mac) to jump to the edge of the data. Standalone exercises also let you edit formulas, and multi-sheet projects provide a larger workbook to practise in.",
+    workspaceUrl: nailExcelShortcut,
+    intellisense: ["Yes", "Tab completion and in-cell argument hints",
+      "Tab completed =SUMI to SUMIF in the cell and =RANK.E to RANK.EQ in the formula bar. In the cell editor, the argument hint highlighted SUM’s second argument inside IF, then IF’s third argument after the inner function closed. The formula bar offered completion only.",
+      nailExcelFormula],
+    engineUrl: nailExcelFormula, engineLink: "Editable SUMIF and SUMIFS exercise",
+    registryUrl: nailExcel + "/assets/src-C01K94uo.js",
+    method: "The public worksheet engine registered 100 functions on 2 December 2026. All match names in the Microsoft index. Checks in the engine confirmed that a LAMBDA could be called and that PY returned #NAME?.",
+    trainingNote: "Course links cover named lesson topics and worked formulas in the published syllabus. The starter AutoSum and SUMIF lessons are free. Standalone guides offer free practice for some Pro topics, including LET and LAMBDA."
   }
 };
 
@@ -157,7 +169,7 @@ function addFunctionResult(cell, name, record, site) {
   cell.append(formulaLink(evidence, record.runtimeUrl));
   let trainingLabel = record.courseReference ? "Course function reference" : record.training;
   if (name === "LAMBDA" && record.training === "Course") {
-    trainingLabel = site.name === "The Work Gym" || site.name === "FormulaStreak" ? "Paid course lesson" : "Free course lesson";
+    trainingLabel = ["The Work Gym", "FormulaStreak", "Nail Excel"].includes(site.name) ? "Paid course lesson" : "Free course lesson";
   }
   cell.append(element("span", "Training", "rating-label"), formulaLink(trainingLabel, record.trainingUrl));
   if (record.guide && record.training === "Course") {
@@ -165,9 +177,14 @@ function addFunctionResult(cell, name, record, site) {
   }
 }
 
-function editingResult(run, group, id) {
-  if (run.results[id]) return run.results[id];
-  const reason = run.unavailable?.[group.name];
+function editingResult(site, group, id) {
+  const followUp = formulaEditingFollowUps[id];
+  const observation = followUp?.results[site.name];
+  if (observation) return [...observation, followUp.date];
+  const run = formulaEditingRuns[site.name];
+  if (!run && site.name === "SheetTutor") return ["N/A"];
+  if (run?.results[id]) return run.results[id];
+  const reason = run?.unavailable?.[group.name];
   return reason ? ["Unavailable", reason] : ["Untested", "Awaiting a hands-on check."];
 }
 
@@ -200,15 +217,15 @@ function addFormulaEditingSection(group, section, index, rankedSites, detail) {
     label.append(element("span", gesture, "cell-note"), element("span", "Excel · " + expected, "cell-note"));
     test.append(label);
     for (const site of rankedSites) {
-      const run = formulaEditingRuns[site.name];
       const cell = test.insertCell();
-      if (!run) {
-        cell.textContent = site.name === "SheetTutor" ? "N/A" : "Untested";
+      const [status, evidence, surface, url, date] = editingResult(site, section, id);
+      if (status === "N/A") {
+        cell.textContent = status;
         continue;
       }
-      const [status, evidence] = editingResult(run, section, id);
       cell.append(element("span", status, "state " + statusStyles[status]));
-      if (status !== "Unavailable") cell.append(element("span", evidence, "cell-note"));
+      if (status !== "Unavailable" || url) cell.append(element("span", evidence, "cell-note"));
+      if (url) cell.append(formulaLink(surface + " · " + date, url));
     }
     rows.push(test);
   }
@@ -230,7 +247,7 @@ function addFormulaEditingSection(group, section, index, rankedSites, detail) {
 function addFormulaEditing(group, rankedSites) {
   const { row, detail, heading } = featureRows(group, "Formula editing fidelity", "formula-editing",
     "Each gesture earns one point for the expected result. Unavailable gestures earn zero. Untested cases are excluded and counted separately.");
-  heading.append(element("span", "How closely does building a formula feel like desktop Excel?", "cell-note"));
+  heading.append(element("span", "How closely does editing a worksheet feel like desktop Excel?", "cell-note"));
   detail.cells[0].append(formulaLink("Practice CSV", "exercises/formula-editing.csv"),
     formulaLink("Excel table reference guide", "https://support.microsoft.com/en-us/excel/using-structured-references-with-excel-tables"));
   const sections = formulaEditingGroups.map((section, index) => addFormulaEditingSection(group, section, index, rankedSites, detail));
@@ -248,13 +265,16 @@ function addFormulaEditing(group, rankedSites) {
     if (!run) {
       const status = site.name === "SheetTutor" ? "N/A" : "Untested";
       cell.append(element("strong", status));
-      notes.textContent = site.name === "SheetTutor" ? "Exercise sheets only. Excluded from this simulator review." : "No review recorded.";
-      for (const subtotal of subtotals) subtotal.textContent = status;
+      notes.textContent = site.name === "SheetTutor" ? "Only the row-clear check was run. See Worksheet selection for the result." : "No review recorded.";
+      for (const [index, section] of formulaEditingGroups.entries()) {
+        const hasObservation = section.cases.some(([id]) => formulaEditingFollowUps[id]?.results[site.name]);
+        subtotals[index].textContent = hasObservation ? "See case" : status;
+      }
       continue;
     }
     let passed = 0, scored = 0, untested = 0;
     for (const [index, section] of formulaEditingGroups.entries()) {
-      const statuses = section.cases.map(([id]) => editingResult(run, section, id)[0]);
+      const statuses = section.cases.map(([id]) => editingResult(site, section, id)[0]);
       const matches = statuses.filter(status => status === "Pass").length;
       const checked = statuses.filter(status => status !== "Untested").length;
       const unchecked = statuses.length - checked;

@@ -1,5 +1,5 @@
 const matrix = document.querySelector("#comparison");
-const rankedSites = [...sites].sort((a, b) => b.overall.score - a.overall.score);
+const rankedSites = [...sites].sort((a, b) => (b.overall?.score ?? -1) - (a.overall?.score ?? -1));
 const topics = [...new Set(features.map(feature => feature.topic))];
 
 function element(tag, text, className) {
@@ -75,7 +75,7 @@ function addFeature(group, feature) {
 }
 
 function addPricing(cell, site) {
-  const { free, plans, source, extra } = site.pricing;
+  const { free, plans, source, extra, date = "29 Nov 2026" } = site.pricing;
   const freeLabel = element("a", "Free");
   freeLabel.href = source;
   freeLabel.setAttribute("aria-label", site.name + " pricing");
@@ -92,6 +92,7 @@ function addPricing(cell, site) {
     details.append(link);
     cell.append(details);
   }
+  cell.append(element("span", "Checked " + date, "cell-note"));
 }
 
 const linkTypes = [
@@ -107,12 +108,16 @@ for (const site of rankedSites) {
   heading.scope = "col";
   matrix.tHead.rows[0].append(heading);
   const overallCell = overallRow.insertCell();
-  const review = element("figure", "", "overall-review");
-  const quote = element("blockquote");
-  quote.append(element("p", site.overall.review));
-  if (site.overall.recommendation) quote.append(element("p", site.overall.recommendation));
-  review.append(quote, element("figcaption", "~Sancarn 30/11/2026"));
-  overallCell.append(element("strong", site.overall.score + "/10"), review);
+  if (site.overall) {
+    const review = element("figure", "", "overall-review");
+    const quote = element("blockquote");
+    quote.append(element("p", site.overall.review));
+    if (site.overall.recommendation) quote.append(element("p", site.overall.recommendation));
+    review.append(quote, element("figcaption", site.overall.attribution ?? "~Sancarn 30/11/2026"));
+    overallCell.append(element("strong", site.overall.score + "/10"), review);
+  } else {
+    overallCell.append(element("strong", "Unrated"));
+  }
   addPricing(pricingRow.insertCell(), site);
   const cell = linksRow.insertCell();
   for (const [key, label] of linkTypes) {
@@ -146,4 +151,6 @@ for (const topic of topics) {
     addFeature(group, feature);
   }
 }
-addFormulaComparison(document.querySelector("#formula-section"), rankedSites);
+const formulaSection = document.querySelector("#formula-section");
+formulaSection.rows[0].cells[0].colSpan = sites.length + 1;
+addFormulaComparison(formulaSection, rankedSites);

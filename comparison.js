@@ -3,6 +3,9 @@ const sheetTutor = "https://sheettutor.top";
 const cellByCell = "https://cellbycell.app";
 const workGym = "https://theworkgym.com";
 const formulaStreak = "https://formulastreak.com";
+const nailExcel = "https://nailexcel.com";
+const nailExcelShortcut = nailExcel + "/learn/move-like-a-pro?ex=jump-to-edge";
+const nailExcelFormula = nailExcel + "/sumif-practice";
 const makerNotes = "https://github.com/sancarn/awesome-excel/pull/57";
 
 const sites = [
@@ -74,6 +77,21 @@ const sites = [
         link: "Provider terms", url: formulaStreak + "/terms"
       }
     }
+  },
+  {
+    name: "Nail Excel", website: nailExcel + "/",
+    overall: {
+      score: 3,
+      review: "The formula drills showed promise, though I ran into a few visual bugs. Too many formulas were unavailable, and the worksheet tools and course material feel limited. The course definitely has potential but I wouldn't recommend it especially at this price tag.",
+      attribution: "~Sancarn 03/12/2026"
+    },
+    worksheet: nailExcelFormula, curriculum: nailExcel + "/learn",
+    pricing: {
+      date: "2 Dec 2026",
+      free: "Ten starter exercises, the Coffee Cart project, standalone drills and two timed tests.",
+      plans: [["Pro", "$19.99/month, $59.99/year or $199 for lifetime access."]],
+      source: nailExcel + "/pricing"
+    }
   }
 ];
 
@@ -106,7 +124,8 @@ const features = [
       ["Yes", "Free task library", "Open a task and work through the sheet without registering.", sheetTutor + "/about"],
       ["Yes", "Free lessons", "Lessons and the general skills test can be opened without registration.", cellByCell + "/test"],
       ["Yes", "First unit and test", "Start the first unit or the ten-task skills test without registering.", workGym + "/excel/"],
-      ["Yes", "Nine introductory lessons", "The first two units are open without an account. They cover cell references, filling formulas down and basic functions.", formulaStreak + "/"]
+      ["Yes", "Nine introductory lessons", "The first two units are open without an account. They cover cell references, filling formulas down and basic functions.", formulaStreak + "/"],
+      ["Yes", "Ten starter exercises", "Start the guided navigation drill and continue into range selection, AutoSum and SUMIF without signing up.", nailExcelShortcut]
     ]
   },
   {
@@ -115,7 +134,8 @@ const features = [
       ["Yes", "Free courses and tasks", "The independent project offers free browser practice and ordered courses.", sheetTutor + "/courses"],
       ["Yes", "Full lesson sequence", "The free course spans beginner formulas, lookups, PivotTables and dynamic arrays.", cellByCell + "/learn"],
       ["Limited", "Introductory unit free", "Later units require paid access after any time-limited trial. The free skills test samples later topics.", workGym + "/excel/"],
-      ["Limited", "First two units free", "The remaining course units require Pro. The standalone formula guides with editable examples are free.", formulaStreak + "/pricing"]
+      ["Limited", "First two units free", "The remaining course units require Pro. The standalone formula guides with editable examples are free.", formulaStreak + "/pricing"],
+      ["Limited", "Free starter exercises and project", "The first ten exercises and Coffee Cart project are free. Pro unlocks the full course and the remaining projects.", nailExcel + "/pricing"]
     ]
   },
   {
@@ -124,7 +144,8 @@ const features = [
       ["No", "Saved on this device", "The course catalogue describes progress as local to the device.", sheetTutor + "/courses"],
       ["Yes", "Optional free account", "The maker describes local progress by default and cross-device sync when signed in.", makerNotes],
       ["Yes", "With an account", "Test results stay in the browser or can be saved to a signed-in account.", workGym + "/excel/test/"],
-      ["Unverified", "Account saves progress", "The privacy policy documents stored exercises, streaks and test results for account holders. It does not specify cross-device behavior.", formulaStreak + "/privacy"]
+      ["Unverified", "Account saves progress", "The privacy policy documents stored exercises, streaks and test results for account holders. It does not specify cross-device behavior.", formulaStreak + "/privacy"],
+      ["Yes", "With an account", "The privacy policy describes cross-device sync for completed exercises, points, streaks and test scores. Guest progress is stored in the browser.", nailExcel + "/privacy"]
     ]
   },
   {
@@ -133,7 +154,8 @@ const features = [
       ["Yes", "Choose the rows, then build the formula", "In the conditional-sum task, choose which paid orders count toward October sales. A refund and a date outside October test your choices before you write the formula.", sheetTutor + "/tasks/sumifs-multiple-criteria/game"],
       ["Yes", "Checked lesson steps", "The SUM lesson progresses from a first range through AutoSum to a weekend subtotal.", cellByCell + "/lesson/sum"],
       ["Yes", "Worked example and drills", "The first lesson combines cell entry, typed values, text-number repair and date arithmetic.", workGym + "/excel/worksheet-basics/"],
-      ["Yes", "Short daily formula drills", "Learners write formulas on a live sheet. The provider says it checks cell results and reruns answers on changed inputs.", formulaStreak + "/"]
+      ["Yes", "Short daily formula drills", "Learners write formulas on a live sheet. The provider says it checks cell results and reruns answers on changed inputs.", formulaStreak + "/"],
+      ["Yes", "Guided shortcut and formula drills", "Jump to the last filled cell in row 2 with Ctrl+Right (Cmd+Right on Mac). In formula exercises, the grid checks the answer and gives hints for common mistakes.", nailExcelShortcut]
     ]
   },
   {
@@ -143,7 +165,8 @@ const features = [
       ["No", "Blocked on the duplicate-email question", "In “Find and flag duplicate values”, a learner selected the later copies of repeated email addresses. The task expected the first copy of each address too. The learner could not skip ahead to build the formula.", sheetTutor + "/tasks/flag-duplicates/game"],
       ["Yes", "Skip a lesson step after revealing the answer", "In the SUM and AutoSum lesson, open the available hints and select Show answer. Then select Skip this step to continue without solving it.", cellByCell + "/lesson/sum"],
       ["Yes", "Jump to another exercise in the lesson", "In “Cells, data types and editing”, select a later exercise using the dots at the top. You can open it while the current exercise is still unsolved.", workGym + "/excel/worksheet-basics/"],
-      ["Limited", "Practice can block the next worked example", "In “Your first formula”, four checked questions come before the multiplication example at step 6. Correct answers can earn XP. You can open the lesson guide to read about multiplication or reveal and submit a solution for no XP to move on in the guided lesson.", formulaStreak + "/learn/first-formula"]
+      ["Limited", "Practice can block the next worked example", "In “Your first formula”, four checked questions come before the multiplication example at step 6. Correct answers can earn XP. You can open the lesson guide to read about multiplication or reveal and submit a solution for no XP to move on in the guided lesson.", formulaStreak + "/learn/first-formula"],
+      ["Yes", "Skip directly to the next worked example", "In the SUMIF lesson, Next was disabled on unsolved exercises. Selecting Skip on both the guided exercise and the first practice question opened the following worked example without entering or submitting an answer.", nailExcel + "/learn/sumif-add-what-matches?ex=sumif-south"]
     ]
   },
   {
@@ -152,7 +175,8 @@ const features = [
       ["Unverified", "Points-based rewards unconfirmed", "Course checkpoints record completed work and help used. We could not verify a system where practice earns points toward a rank, badge or unlock.", sheetTutor + "/courses"],
       ["Yes", "XP unlocks named ranks", "Solving daily formula puzzles earns XP. The progress page shows how much XP is needed for the next level and the ranks reached along the way, including Formula Apprentice at level 3.", cellByCell + "/progress"],
       ["Yes", "Course points determine rank", "Points earned across courses count toward a weekly leaderboard. The weekly standings start over each Monday.", workGym + "/leaderboard/"],
-      ["Yes", "500 XP earns a badge", "Correct exercises award XP. Reaching 500 XP unlocks the “500 club” badge. A separate “Clean run” badge rewards getting every answer right on the first try in one lesson.", formulaStreak + "/learn/first-formula"]
+      ["Yes", "500 XP earns a badge", "Correct exercises award XP. Reaching 500 XP unlocks the “500 club” badge. A separate “Clean run” badge rewards getting every answer right on the first try in one lesson.", formulaStreak + "/learn/first-formula"],
+      ["Yes", "Points, streaks and daily scores", "A solved exercise earns 10 points. Practice can award 5 extra points on the first try. The lesson shows a streak and a daily scoreboard.", nailExcelShortcut]
     ]
   },
   {
@@ -161,7 +185,8 @@ const features = [
       ["Yes", "Repair a workbook", "Workshops cover incomplete ranges, copied-formula exceptions and changed-input checks across a report.", sheetTutor + "/workshops"],
       ["Yes", "Diagnose by error code", "A missing key, a trailing space and a number stored as text can all cause the same lookup error. Small repair exercises let you change the data or the formula.", cellByCell + "/errors/na"],
       ["Yes", "Formula auditing lesson", "The course includes tracing formula errors in a simulated workbook. Ongoing access to this unit is paid.", workGym + "/excel/trace-errors/"],
-      ["Yes", "Error decoder and fixes", "The free decoder explains worksheet errors, common causes and ways to fix them. The course also demonstrates how a shifting reference creates an incorrect result farther down a column.", formulaStreak + "/tools/excel-error-decoder"]
+      ["Yes", "Error decoder and fixes", "The free decoder explains worksheet errors, common causes and ways to fix them. The course also demonstrates how a shifting reference creates an incorrect result farther down a column.", formulaStreak + "/tools/excel-error-decoder"],
+      ["Yes", "Mistake-specific hints and a formula checker", "The free checker explains errors and highlights issues such as missing quotation marks, unclosed parentheses and incorrect regional separators.", nailExcel + "/tools/excel-formula-checker"]
     ]
   },
   {
@@ -170,7 +195,8 @@ const features = [
       ["Yes", "Task-matched workbooks", "The SUMIFS page pairs its examples with downloadable workbooks, including specific date and criteria variations.", sheetTutor + "/tasks/sumifs-multiple-criteria"],
       ["Unverified", "Lesson files unconfirmed", "The inspected lesson offers a browser worksheet. We did not confirm a corresponding practice-data download for the course.", cellByCell + "/lesson/sum"],
       ["Yes", "Separate dataset library", "The retail-sales dataset is available as a four-sheet Excel workbook with suggested projects. This is a dataset download, separate from lesson grading.", workGym + "/datasets/retail-sales/"],
-      ["Unverified", "Lesson downloads unconfirmed", "The course describes browser worksheets. A downloadable practice workbook paired with a lesson was not established.", formulaStreak + "/learn"]
+      ["Unverified", "Lesson downloads unconfirmed", "The course describes browser worksheets. A downloadable practice workbook paired with a lesson was not established.", formulaStreak + "/learn"],
+      ["Yes", "Coffee Cart workbook", "Download the two-sheet Coffee Cart project as an XLSX without signing up. The site also lists three Pro workbooks.", nailExcel + "/excel-practice-sheets"]
     ]
   },
   {
@@ -179,7 +205,8 @@ const features = [
       ["No", "Task-specific worksheet", "The SUMIFS practice sheet has a formula bar and lesson controls. You can download the workbook and use the full ribbon in your own copy of Excel.", sheetTutor + "/tasks/sumifs-multiple-criteria/practice"],
       ["No", "Compact worksheet toolbar", "The playground groups actions such as Bold, Sort, Table and Chart in a toolbar. It does not reproduce the desktop ribbon tabs.", cellByCell + "/playground"],
       ["Limited", "Excel-style ribbon simulator", "The playground includes Home, Insert, Page Layout, Formulas, Data, Review, View, Automate and Developer tabs. It is the closest match here for learning where commands live. Complete desktop command coverage is unverified.", workGym + "/playground/excel/"],
-      ["No", "Formula bar and grid", "The first lesson provides a formula bar and selectable cells. There are no desktop ribbon tabs in that practice sheet.", formulaStreak + "/learn/first-formula"]
+      ["No", "Formula bar and grid", "The first lesson provides a formula bar and selectable cells. There are no desktop ribbon tabs in that practice sheet.", formulaStreak + "/learn/first-formula"],
+      ["No", "Exercise grid and formula bar", "The linked drill shows a worksheet, formula bar and exercise controls. It has no Windows Excel ribbon tabs.", nailExcelShortcut]
     ]
   },
   {
@@ -200,6 +227,10 @@ const features = [
       {
         simulator: rating("Yes", "With the grid focused, the lesson handles copying a selection, pasting into editable cells, undoing an edit and redoing it.", formulaStreak + "/learn/first-formula"),
         course: rating("Unverified", "The course includes copying a formula down a column. A lesson teaching clipboard or undo and redo shortcuts remains unverified.", formulaStreak + "/learn")
+      },
+      {
+        simulator: rating("Yes", "In the Coffee Cart project, Ctrl+C copied D2, Ctrl+V pasted its value into E2, Ctrl+Z cleared the paste and Ctrl+Y restored it.", nailExcel + "/projects/coffee-cart"),
+        course: rating("Unverified", "Fill and copy teaches Ctrl+D and Ctrl+R. A lesson on all four clipboard and history shortcuts remains unverified.", nailExcel + "/learn/fill-and-copy")
       }
     ]
   },
@@ -222,6 +253,10 @@ const features = [
       {
         simulator: rating("No", "The reviewed lesson grid handles formula and editing keys. Its keyboard commands omit all four formatting and table shortcuts.", formulaStreak + "/learn/first-formula"),
         course: rating("Unverified", "The course catalogue lists formula lessons. A lesson on these formatting or table shortcuts remains unverified.", formulaStreak + "/learn")
+      },
+      {
+        simulator: rating("Limited", "The formatting lesson provides drills for Ctrl+B, Ctrl+I and Ctrl+U. Ctrl+T table creation remains unverified.", nailExcel + "/learn/bold-italic-underline"),
+        course: rating("Yes", "Bold, italic and underline teaches all three text styles as keyboard toggles.", nailExcel + "/learn/bold-italic-underline")
       }
     ]
   },
@@ -243,6 +278,10 @@ const features = [
       {
         simulator: rating("No", "The formula worksheet has no Home ribbon or KeyTips overlay to navigate with Alt, H, V.", formulaStreak + "/learn/first-formula"),
         course: rating("Unverified", "A lesson teaching Windows ribbon KeyTips remains unverified in the published formula course.", formulaStreak + "/learn")
+      },
+      {
+        simulator: rating("No", "The linked worksheet has no Home ribbon or KeyTips overlay for the Paste sequence.", nailExcelShortcut),
+        course: rating("Unverified", "The shortcut trainer covers navigation, selection and AutoSum. A lesson on sequential ribbon KeyTips remains unverified.", nailExcel + "/excel-shortcuts-practice")
       }
     ]
   },
@@ -258,6 +297,10 @@ const features = [
     FormulaStreak: {
       simulator: rating("Yes", "The free guide lets you total revenue from the date in K1 onward.", formulaStreak + "/guides/sumifs"),
       course: rating("Yes", "The Pro conditional-totals unit includes a SUMIFS lesson.", formulaStreak + "/learn/sumifs")
+    },
+    "Nail Excel": {
+      simulator: rating("Yes", "The free grid accepts SUMIF or SUMIFS for the Search spend total.", nailExcelFormula),
+      course: rating("Yes", "The Pro lesson teaches how to total rows that meet multiple criteria and put the sum range first.", nailExcel + "/learn/sumifs-many-rules")
     }
   }),
   tool("Dynamic-array formulas", {
@@ -270,7 +313,9 @@ const features = [
     FormulaStreak: {
       simulator: rating("Yes", "Edit a live example with UNIQUE and SORT in the free guide.", formulaStreak + "/guides/unique-sort"),
       course: rating("Yes", "The Pro unit covers FILTER, UNIQUE, SORT, SEQUENCE and spill references.", formulaStreak + "/learn")
-    }
+    },
+    "Nail Excel": exercise(nailExcel + "/learn/me-sort-unique",
+      "Build spilled results with UNIQUE and SORT and nest SORT with FILTER.", "The Modern Excel unit covers filtering, sorting and removing duplicates from spilled arrays.")
   }),
   tool("PivotTable practice", {
     SheetTutor: exercise(sheetTutor + "/pivot-course",
@@ -278,7 +323,11 @@ const features = [
     "Cell by Cell": exercise(cellByCell + "/lesson/pivot-filter-sort",
       "Filter a PivotTable and change the order of its items.", "The PivotTable track covers fields, summaries, layout, filtering and grouping."),
     "The Work Gym": exercise(workGym + "/excel/pivot-group-filter/",
-      "Group dates or numbers and apply a value filter to a report.", "The paid course teaches PivotTables. The free placement test also samples grouping and filtering.")
+      "Group dates or numbers and apply a value filter to a report.", "The paid course teaches PivotTables. The free placement test also samples grouping and filtering."),
+    "Nail Excel": {
+      simulator: rating("Yes", "In the free exercise, tick or drag Region into Rows and Sales into Values to build a summary.", nailExcel + "/pivot-table-practice"),
+      course: rating("Yes", "The Pro unit covers field layout, filters, date grouping and percentage summaries.", nailExcel + "/learn/pv-first-pivot")
+    }
   }),
   tool("Power Query practice", {
     "Cell by Cell": { simulator: rating("No", "The maker explicitly excludes Power Query from the worksheet engine.", makerNotes) },
@@ -303,7 +352,9 @@ const features = [
     "Cell by Cell": exercise(cellByCell + "/lesson/column-chart",
       "Select a range, insert a column chart, edit its title and change its source values.", "The chart track starts with columns and goes on to bars, lines, pies and scatter plots."),
     "The Work Gym": exercise(workGym + "/excel/column-bar-charts/",
-      "Create clustered and stacked charts from worksheet data.", "The lesson compares values across categories and shows how stacking represents their parts.")
+      "Create clustered and stacked charts from worksheet data.", "The lesson compares values across categories and shows how stacking represents their parts."),
+    "Nail Excel": exercise(nailExcel + "/learn/ch-build-a-chart",
+      "Build a chart from a worksheet range and widen the range to add another series.", "The charts unit covers chart types, data ranges, formatting and dashboards.")
   }),
   tool("Slicers", {
     SheetTutor: exercise(sheetTutor + "/workshops/linked-slicers",
@@ -345,7 +396,11 @@ const features = [
       course: rating("Limited", "The shortcut lesson teaches bold and italic. Broader font management is unverified.", cellByCell + "/lesson/formatting-shortcuts")
     },
     "The Work Gym": exercise(workGym + "/excel/text-formatting/",
-      "Select cells and change their emphasis or font colour using Home.", "The formatting lesson uses a report header to teach text and fill formatting.")
+      "Select cells and change their emphasis or font colour using Home.", "The formatting lesson uses a report header to teach text and fill formatting."),
+    "Nail Excel": {
+      simulator: rating("Limited", "The worksheet supports bold, italic and underline shortcuts. Font family and size controls are unverified.", nailExcel + "/learn/bold-italic-underline"),
+      course: rating("Limited", "The lesson teaches bold, italic and underline. Broader font management is unverified.", nailExcel + "/learn/bold-italic-underline")
+    }
   }),
   tool("Home · Alignment and wrap text", {
     SheetTutor: exercise(sheetTutor + "/workshops/grid-basics",
@@ -363,7 +418,9 @@ const features = [
     FormulaStreak: {
       simulator: rating("Unverified", "The sheet displays preset currency and percentage formats. A control for changing the selected cells' format is unconfirmed.", formulaStreak + "/learn/shares-percent-change"),
       course: rating("Limited", "The percentage lesson explains why 1.04 displays as 104%. It supplies the cell format for the exercise.", formulaStreak + "/learn/shares-percent-change")
-    }
+    },
+    "Nail Excel": exercise(nailExcel + "/learn/number-formats",
+      "Apply number, currency, percent, date and General formats with keyboard shortcuts.", "The lesson explains how formatting changes the display while preserving the underlying value.")
   }),
   tool("Home · Merge and unmerge cells", {
     SheetTutor: exercise(sheetTutor + "/workshops/grid-basics",
@@ -379,7 +436,8 @@ const features = [
       ["Yes", "Topic checkpoints", "A checkpoint starts with blank answers and records which help was opened during that attempt.", sheetTutor + "/courses"],
       ["Yes", "Formula skills test", "Some guided lessons show the full formula, including the LAMBDA lesson. The general skills test asks you to choose your own formulas for references, conditional sums, lookups and arrays.", cellByCell + "/test"],
       ["Yes", "Placement and next lesson", "Ten tasks sample worksheet actions and formulas across four levels. The first missed level sets the ceiling for your placement and determines your starting lesson.", workGym + "/excel/test/"],
-      ["Yes", "Free placement test", "The no-account assessment progresses through worksheet tasks and recommends a starting lesson based on the result.", formulaStreak + "/excel-test"]
+      ["Yes", "Free placement test", "The no-account assessment progresses through worksheet tasks and recommends a starting lesson based on the result.", formulaStreak + "/excel-test"],
+      ["Yes", "Course skill checks", "The course lists topic checks that ask learners to pick formulas or worksheet actions on fresh data, plus a ten-question final check.", nailExcel + "/learn/check-sums"]
     ]
   },
   {
@@ -388,7 +446,8 @@ const features = [
       ["Unverified", "Topic checks documented", "Course checkpoints are documented. A distinct role-specific or interview test was not confirmed.", sheetTutor + "/courses"],
       ["Yes", "Role-specific tests", "An accounting assessment uses worksheet tasks tailored to that role, alongside the general skills test.", cellByCell + "/test/accounting"],
       ["Yes", "Interview assessment", "The test page links to a longer timed interview-style assessment and describes its per-skill report.", workGym + "/excel/test/"],
-      ["Yes", "Timed job-test pack", "Pro includes timed practice rounds and a case study modeled on spreadsheet hiring tests.", formulaStreak + "/pricing"]
+      ["Yes", "Timed job-test pack", "Pro includes timed practice rounds and a case study modeled on spreadsheet hiring tests.", formulaStreak + "/pricing"],
+      ["Yes", "Timed mini-test and role assessments", "The free interview mini-test covers SUMIF, VLOOKUP and IF. The Sales Analyst test is also free. Pro adds Operations and Office Admin tests.", nailExcel + "/excel-interview-test"]
     ]
   }
 ];
