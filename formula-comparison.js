@@ -16,12 +16,12 @@ const formulaProfiles = {
     stars: 2, workspace: "Open spreadsheet playground",
     workspaceNote: "Start with a blank sheet or sample data. Enter formulas and use the compact toolbar for tables, charts and sorting.",
     workspaceUrl: cellByCell + "/playground",
-    intellisense: ["Limited", "Autocomplete misses RANK.EQ",
-      "Typing =SUMI and pressing Tab inserts SUMIF in both the cell and the formula bar. Argument hints follow nested functions. But typing =RANK.E suggests PERCENTRANK.EXC and omits RANK.EQ, even though the worksheet accepts RANK.EQ when typed in full.",
+    intellisense: ["Yes", "Completion and nested argument hints",
+      "On 4 December 2026, =RANK.E suggested RANK.EQ first in both editors and Tab inserted =RANK.EQ(. In the formula bar, =STDEV. offered STDEV.S and Tab accepted it when highlighted. In =IF(1,SUM(1,2), the hint highlighted IF’s third argument.",
       cellByCell + "/playground"],
     engineUrl: cellByCell + "/functions", engineLink: "Function reference",
-    registryUrl: cellByCell + "/assets/index-64ajozwR.js",
-    method: "The published reference lists 376 functions. The playground also registers 38 other Microsoft-indexed names as aliases, including STDEV.S and RANK.EQ. Each distinct Excel spelling counts once.",
+    registryUrl: cellByCell + "/assets/index-CqB6HmVf.js",
+    method: "On 4 December 2026, the live playground registered the same 414 Excel-indexed names as before: 376 reference entries and 38 additional aliases, including STDEV.S and RANK.EQ. Each distinct Excel spelling counts once.",
     trainingNote: "Course links identify a lesson that explains or uses the function in a worked formula. The playground’s function reference also has examples outside the course."
   },
   "The Work Gym": {
@@ -249,6 +249,7 @@ function addFormulaEditing(group, rankedSites) {
     "Each gesture earns one point for the expected result. Unavailable gestures earn zero. Untested cases are excluded and counted separately.");
   heading.append(element("span", "How closely does editing a worksheet feel like desktop Excel?", "cell-note"));
   detail.cells[0].append(formulaLink("Practice CSV", "exercises/formula-editing.csv"),
+    formulaLink("Excel reference operators", "https://support.microsoft.com/en-us/excel/calculation-operators-and-precedence-in-excel"),
     formulaLink("Excel table reference guide", "https://support.microsoft.com/en-us/excel/using-structured-references-with-excel-tables"));
   const sections = formulaEditingGroups.map((section, index) => addFormulaEditingSection(group, section, index, rankedSites, detail));
   const disclosure = heading.querySelector("button");
@@ -265,7 +266,7 @@ function addFormulaEditing(group, rankedSites) {
     if (!run) {
       const status = site.name === "SheetTutor" ? "N/A" : "Untested";
       cell.append(element("strong", status));
-      notes.textContent = site.name === "SheetTutor" ? "Only the row-clear check was run. See Worksheet selection for the result." : "No review recorded.";
+      notes.textContent = site.name === "SheetTutor" ? "See Worksheet references and Worksheet selection for the spot checks." : "No review recorded.";
       for (const [index, section] of formulaEditingGroups.entries()) {
         const hasObservation = section.cases.some(([id]) => formulaEditingFollowUps[id]?.results[site.name]);
         subtotals[index].textContent = hasObservation ? "See case" : status;

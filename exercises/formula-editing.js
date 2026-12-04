@@ -6,6 +6,8 @@ const formulaEditingGroups = [
     cases: [
       ["point", "Point to one cell", "Type =COUNTIF( and click A2.", "The draft reads =COUNTIF(A2 and editing continues."],
       ["drag", "Drag a range", "Type =COUNTIF( and drag from A2 to A5.", "The draft reads =COUNTIF(A2:A5."],
+      ["unionDrag", "Add a second range with Ctrl", "Type = and drag from A1 to A3. Hold Ctrl while dragging from A5 to B5, then release the mouse before releasing Ctrl.", "The draft still contains both ranges as a comma-delimited reference: A1:A3,A5:B5."],
+      ["intersection", "Intersect two references with Space", "Type = and click column A. If the editor cannot insert A:A, start a fresh draft and type =A:A. Press Space, then drag from A2 to B2. Inspect the draft before pressing Enter.", "The draft reads =A:A A2:B2. Enter returns the value of A2, the cell shared by both ranges."],
       ["column", "Click a column letter", "Type =COUNTIF( and click the A column letter.", "The draft reads =COUNTIF(A:A. Row 1 stays in view."],
       ["row", "Click a row number", "Type =COUNTIF( and click row number 1.", "The draft reads =COUNTIF(1:1."],
       ["double", "Double-click a reference", 'In =COUNTIF(A:A,"Jan"), double-click the colon in A:A in the formula bar.', "All three characters of A:A are selected."],
@@ -68,29 +70,30 @@ const formulaEditingRuns = {
     }
   },
   "Cell by Cell": {
-    date: "2026-11-30",
+    date: "2026-12-04",
     surface: "Spreadsheet playground",
-    engine: "Typing =SUM(Sales[Units]) returned 14.",
+    engine: "Typing =SUM(FidelitySales[Units]) returned 14. The practice table was named FidelitySales.",
     results: {
       point: ["Pass", "=COUNTIF(A2"],
       drag: ["Pass", "=COUNTIF(A2:A5"],
-      column: ["Fail", "Editing ended. The name box showed A1:A40 and the formula bar showed the column heading."],
-      row: ["Fail", "Editing ended and the formula bar showed A1’s value."],
-      double: ["Fail", "Only the colon was selected."],
-      inside: ["Pass", "Moving the caret with the keyboard produced =COUNTIF(A2:A5). A separate learner run produced A2:A5=COUNTIF()."],
-      replace: ["Fail", '=COUNTIF(B2:B5A:A,"Jan")'],
-      openReplace: ["Fail", "=COUNTIF(A4:B4A2:A5"],
+      column: ["Pass", "The draft contained =COUNTIF(A:A and stayed active in E2 with row 1 in view."],
+      row: ["Pass", "The draft contained =COUNTIF(1:1 and stayed active in E2."],
+      double: ["Pass", "Double-clicking the colon selected all three characters of A:A."],
+      inside: ["Pass", "The drag produced =COUNTIF(A2:A5) after moving the caret left or clicking before the closing parenthesis."],
+      replace: ["Pass", '=COUNTIF(B2:B5,"Jan")'],
+      openReplace: ["Pass", "=COUNTIF(A4:B4"],
       middle: ["Pass", "=IF(1,B2,0)"],
-      lookup: ["Fail", "Clicking column A left the editor at the lookup-array step."],
+      lookup: ["Pass", '=XLOOKUP("Jan",A:A,B:B'],
       close: ["Pass", '=COUNTIF(A:A,"Jan")'],
-      edge: ["Fail", "Clicking the top edge inserted A1."],
-      structuredDrag: ["Pass", "Dragging the four data cells of the Order column inserted Table1[Order]."],
-      suggest: ["Fail", "The editor warned about a missing ]. Tab left Sales[U incomplete."],
-      growDown: ["Pass", "ROWS(Sales[Month]) returned 5."],
-      growHeader: ["Pass", "Amount gained a table filter and COLUMNS(Sales[#All]) returned 3."],
-      growFormula: ["Pass", "C1 became Column3. Sales had three columns and the formula filled down."],
+      edge: ["Pass", "Clicking the top edge of Month inserted FidelitySales[Month]."],
+      structuredDrag: ["Pass", "Dragging A2:A5 inserted FidelitySales[Month]."],
+      suggest: ["Pass", "Units was offered and Tab completed the column name in the draft."],
+      growDown: ["Pass", "ROWS(FidelitySales[Month]) increased from 4 to 5 after entering Apr."],
+      growHeader: ["Pass", "Amount gained a table filter and COLUMNS(FidelitySales[#All]) returned 3."],
+      growFormula: ["Pass", "C1 became Column3. The table grew to three columns and C2:C5 showed 40, 60, 80 and 100."],
       currentRow: ["Pass", "=[@Units]*20"],
-      fill: ["Pass", "C2:C5 showed 40, 60, 80 and 100. C3 contained =[@Units]*20."]
+      fill: ["Pass", "C2:C5 showed 40, 60, 80 and 100. C3 contained =[@Units]*20."],
+      clearRows: ["Pass", "The name box showed A2:T3. Delete cleared both selected rows. A4:B4 still contained Jan and 4."]
     }
   },
   FormulaStreak: {
@@ -135,10 +138,29 @@ const formulaEditingRuns = {
 
 // Follow-ups keep their own date and worksheet links.
 const formulaEditingFollowUps = {
+  unionDrag: {
+    date: "2026-12-04",
+    results: {
+      "Cell by Cell": ["Fail", "The first drag inserted =A1:A3. Ctrl-drag replaced it with =A5:B5.", "Spreadsheet playground · E2", cellByCell + "/playground"],
+      "The Work Gym": ["Fail", "The first drag inserted =A1:A3. Ctrl-drag replaced it with =A5:B5.", "Excel playground · E2", workGym + "/playground/excel/"],
+      FormulaStreak: ["Fail", "The first drag inserted =A1:A3. Ctrl-drag left the formula editor and selected A5.", "Your first formula · E2", formulaStreak + "/learn/first-formula"],
+      "Nail Excel": ["Fail", "The first drag inserted =A1:A3. Ctrl-drag replaced it with =A5:B5.", "SUMIF & SUMIFS practice · F2", nailExcelFormula],
+      SheetTutor: ["Fail", "The first drag already left the formula bar and selected worksheet cells. Ctrl-drag produced no formula reference.", "SUMIFS worksheet practice · Your turn", sheetTutor + "/tasks/sumifs-multiple-criteria/practice"]
+    }
+  },
+  intersection: {
+    date: "2026-12-04",
+    results: {
+      "Cell by Cell": ["Fail", "The column letter inserted A:A. After Space, dragging A2:B2 left the formula editor and selected A2.", "Spreadsheet playground · E2", cellByCell + "/playground"],
+      "The Work Gym": ["Fail", "The column letter inserted A1:A1000. With A:A typed directly, the drag after Space left the editor and selected A2.", "Excel playground · E2", workGym + "/playground/excel/"],
+      FormulaStreak: ["Fail", "With A:A typed directly, Space and the drag produced =A:A A2:B2. Enter returned #ERROR! and the editor reported a missing operator or comma.", "Your first formula · E2", formulaStreak + "/learn/first-formula"],
+      "Nail Excel": ["Fail", "With A:A typed directly, the drag after Space left the editor and selected A2.", "SUMIF & SUMIFS practice · F2", nailExcelFormula],
+      SheetTutor: ["Fail", "With A:A typed directly, the drag after Space selected worksheet cells and the formula bar showed A2’s value.", "SUMIFS worksheet practice · Your turn", sheetTutor + "/tasks/sumifs-multiple-criteria/practice"]
+    }
+  },
   clearRows: {
     date: "2026-12-03",
     results: {
-      "Cell by Cell": ["Pass", "Delete cleared A2:B3 in the selected rows. The values in A4:B4 stayed in place.", "Spreadsheet playground", cellByCell + "/playground"],
       "The Work Gym": ["Pass", "Delete cleared A1:B2 in the selected rows. The values in A3:B3 stayed in place.", "Excel playground", workGym + "/playground/excel/"],
       FormulaStreak: ["Pass", "Delete cleared A2:C3 in the selected rows. The values in A4:C4 stayed in place.", "Your first formula", formulaStreak + "/learn/first-formula"],
       "Nail Excel": ["Fail", "Rows 2–3 were selected across all six columns. Delete left the sales values and the active cell E2 unchanged.", "Coffee Cart project", nailExcel + "/projects/coffee-cart"],
