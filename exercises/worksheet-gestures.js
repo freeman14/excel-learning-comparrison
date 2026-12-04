@@ -6,10 +6,9 @@ const headerDrags = [
   ["columnsRight", "Drag column headers right", "Drag from column B to column D.", "B:D"]
 ];
 
-const worksheetChecks = [
+const worksheetGestureGroups = [
   {
-    id: "context-menu-fidelity", name: "Context menu fidelity", results: "menu",
-    summary: "Insert, delete, hide and unhide from row and column headers.",
+    results: "menu",
     method: "Right-click row 2 or column B in a populated worksheet. Check the effect on the neighboring data. For Unhide, select the headers on both sides of the hidden item and right-click.",
     cases: [
       ["insertRow", "Insert a row", "A blank row appears above row 2 and the original data moves down."],
@@ -23,8 +22,7 @@ const worksheetChecks = [
     ]
   },
   {
-    id: "ui-fidelity", name: "UI fidelity", results: "ui",
-    summary: "Worksheet selection and visible feedback when copying a range.",
+    results: "ui",
     method: "Start each selection check from one cell with the grid focused. Drag through the middle of the headers. For the copy checks, drag across four cells, press Ctrl+C and inspect the outline before moving the selection.",
     cases: [
       ["column", "Click a column header", "Click B. The selection spans the whole column."],
