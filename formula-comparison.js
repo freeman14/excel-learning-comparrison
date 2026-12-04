@@ -307,34 +307,38 @@ function addFidelityScore(cell, passed, scored, label) {
   cell.append(meter);
 }
 
-function addWorksheetCheck(group, rankedSites, check) {
-  const { row, detail, heading } = featureRows(group, check.name, check.id, check.method);
-  heading.append(element("span", check.summary, "cell-note"));
-  const caseRows = check.cases.map(([id, name, expected]) => {
-    const test = group.insertRow();
-    test.id = check.id + "-" + id;
-    test.hidden = true;
-    const label = element("th", name);
-    label.scope = "row";
-    label.append(element("span", expected, "cell-note"));
-    test.append(label);
-    return test;
-  });
+function addUiFidelity(group, rankedSites) {
+  const { row, detail, heading } = featureRows(group, "UI fidelity", "ui-fidelity");
+  heading.append(element("span", "Row and column context menus, worksheet selection and copy feedback.", "cell-note"));
+  const caseRows = [];
+  for (const { results, method, cases } of worksheetGestureGroups) {
+    detail.cells[0].append(element("p", method, "cell-note"));
+    for (const [id, name, expected] of cases) {
+      const test = group.insertRow();
+      test.id = detail.id + "-" + id;
+      test.hidden = true;
+      const label = element("th", name);
+      label.scope = "row";
+      label.append(element("span", expected, "cell-note"));
+      test.append(label);
+      caseRows.push({ test, results, id });
+    }
+  }
   const disclosure = heading.querySelector("button");
-  disclosure.setAttribute("aria-controls", [detail, ...caseRows].map(tr => tr.id).join(" "));
+  disclosure.setAttribute("aria-controls", [detail.id, ...caseRows.map(({ test }) => test.id)].join(" "));
   disclosure.addEventListener("click", () => {
-    for (const test of caseRows) test.hidden = detail.hidden;
+    for (const { test } of caseRows) test.hidden = detail.hidden;
   });
   for (const site of rankedSites) {
     const run = worksheetGestureRuns[site.name];
     const notes = detail.insertCell();
-    const noMenu = check.results === "menu" && run?.noHeaderMenu;
-    if (noMenu) notes.append(element("p", noMenu));
+    if (run?.noHeaderMenu) notes.append(element("p", run.noHeaderMenu));
     if (run) notes.append(formulaLink(run.surface + " · " + run.date, run.url));
     let passed = 0, scored = 0;
-    for (const [index, [id]] of check.cases.entries()) {
-      const [status, evidence] = run?.[check.results]?.[id] ?? [noMenu ? "Unavailable" : "Untested"];
-      const cell = caseRows[index].insertCell();
+    for (const { test, results, id } of caseRows) {
+      const noMenu = results === "menu" && run?.noHeaderMenu;
+      const [status, evidence] = run?.[results]?.[id] ?? [noMenu ? "Unavailable" : "Untested"];
+      const cell = test.insertCell();
       const styles = { Pass: "yes", Fail: "no", Unavailable: "no", Untested: "unverified" };
       cell.append(element("span", status, "state " + styles[status]));
       if (evidence) cell.append(element("span", evidence, "cell-note"));
@@ -342,7 +346,7 @@ function addWorksheetCheck(group, rankedSites, check) {
       if (status !== "Untested") scored++;
     }
     const cell = row.insertCell();
-    if (scored) addFidelityScore(cell, passed, scored, site.name + " " + check.name);
+    if (scored) addFidelityScore(cell, passed, scored, site.name + " UI fidelity");
     if (scored < caseRows.length) cell.append(element("span", (caseRows.length - scored) + " untested", "cell-note"));
   }
 }
@@ -350,7 +354,7 @@ function addWorksheetCheck(group, rankedSites, check) {
 function addFormulaComparison(group, rankedSites) {
   const breadth = featureRows(group, "Simulator breadth", "simulator-breadth");
   breadth.detail.cells[0].textContent = "0 stars for no worksheet, 1 for exercise sheets, 2 for a general playground with spreadsheet tools, 3 for an Excel-style ribbon with data import and reporting tools.";
-  for (const check of worksheetChecks) addWorksheetCheck(group, rankedSites, check);
+  addUiFidelity(group, rankedSites);
   const intellisense = featureRows(group, "Formula IntelliSense", "formula-intellisense",
     "Yes means the editor suggested the tested function names, inserted a selection with Tab in both the cell and formula bar, and tracked the current argument in a nested formula. Limited means part of that worked. No means neither editor offered live suggestions or argument hints.");
   addFormulaEditing(group, rankedSites);
