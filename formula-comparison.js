@@ -51,12 +51,12 @@ const formulaProfiles = {
     stars: 1, workspace: "Interactive exercise and project worksheets",
     workspaceNote: "The starter drill uses Ctrl+Right (Cmd+Right on Mac) to jump to the edge of the data. Standalone exercises also let you edit formulas, and multi-sheet projects provide a larger workbook to practise in.",
     workspaceUrl: nailExcelShortcut,
-    intellisense: ["Yes", "Tab completion and in-cell argument hints",
-      "Tab completed =SUMI to SUMIF in the cell and =RANK.E to RANK.EQ in the formula bar. In the cell editor, the argument hint highlighted SUM’s second argument inside IF, then IF’s third argument after the inner function closed. The formula bar offered completion only.",
+    intellisense: ["Yes", "Completion and nested argument hints",
+      "Tab completed =SUMI to SUMIF in the cell and =RANK.E to RANK.EQ in the formula bar. On 4 December 2026, the formula bar also showed argument hints: in =IF(1,SUM(1, the hint highlighted SUM’s second argument, and after 2), it highlighted IF’s third argument. The cell editor already showed these hints.",
       nailExcelFormula],
     engineUrl: nailExcelFormula, engineLink: "Editable SUMIF and SUMIFS exercise",
-    registryUrl: nailExcel + "/assets/src-C01K94uo.js",
-    method: "The public worksheet engine registered 100 functions on 2 December 2026. All match names in the Microsoft index. Checks in the engine confirmed that a LAMBDA could be called and that PY returned #NAME?.",
+    registryUrl: nailExcel + "/assets/src-DEyzWIcN.js",
+    method: "On 4 December 2026, the public worksheet engine registered 418 functions, up from 100 on 2 December. All match names in the Microsoft index. On the SUMIF practice page, =LAMBDA(x,x*2)(3) returned 6, =SUM(MAP(SEQUENCE(3),LAMBDA(x,x*x))) returned 14 and =PY(1) returned #NAME?.",
     trainingNote: "Course links cover named lesson topics and worked formulas in the published syllabus. The starter AutoSum and SUMIF lessons are free. Standalone guides offer free practice for some Pro topics, including LET and LAMBDA."
   }
 };

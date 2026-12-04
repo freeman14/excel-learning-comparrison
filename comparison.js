@@ -87,8 +87,8 @@ const sites = [
     },
     worksheet: nailExcelFormula, curriculum: nailExcel + "/learn",
     pricing: {
-      date: "2 Dec 2026",
-      free: "Ten starter exercises, the Coffee Cart project, standalone drills and two timed tests.",
+      date: "4 Dec 2026",
+      free: "Any three exercises without an account and ten with a free account, the Coffee Cart project, standalone drills and two timed tests.",
       plans: [["Pro", "$19.99/month, $59.99/year or $199 for lifetime access."]],
       source: nailExcel + "/pricing"
     }
@@ -125,7 +125,7 @@ const features = [
       ["Yes", "Free lessons", "Lessons and the general skills test can be opened without registration.", cellByCell + "/test"],
       ["Yes", "First unit and test", "Start the first unit or the ten-task skills test without registering.", workGym + "/excel/"],
       ["Yes", "Nine introductory lessons", "The first two units are open without an account. They cover cell references, filling formulas down and basic functions.", formulaStreak + "/"],
-      ["Yes", "Ten starter exercises", "Start the guided navigation drill and continue into range selection, AutoSum and SUMIF without signing up.", nailExcelShortcut]
+      ["Yes", "Any three exercises", "Open an exercise in any lesson, including Pro lessons, without signing up. After three solved exercises, the site asks you to create a free account to continue.", nailExcel + "/learn/freeze-panes"]
     ]
   },
   {
@@ -135,7 +135,7 @@ const features = [
       ["Yes", "Full lesson sequence", "The free course spans beginner formulas, lookups, PivotTables and dynamic arrays.", cellByCell + "/learn"],
       ["Limited", "Introductory unit free", "Later units require paid access after any time-limited trial. The free skills test samples later topics.", workGym + "/excel/"],
       ["Limited", "First two units free", "The remaining course units require Pro. The standalone formula guides with editable examples are free.", formulaStreak + "/pricing"],
-      ["Limited", "Free starter exercises and project", "The first ten exercises and Coffee Cart project are free. Pro unlocks the full course and the remaining projects.", nailExcel + "/pricing"]
+      ["Limited", "Ten exercises from any lesson", "Three exercises are free without an account. The sign-up step offers seven more with a free account. The Coffee Cart project is also free. Pro unlocks the rest of the course and the remaining projects.", nailExcel + "/pricing"]
     ]
   },
   {
@@ -230,7 +230,7 @@ const features = [
       },
       {
         simulator: rating("Yes", "In the Coffee Cart project, Ctrl+C copied D2, Ctrl+V pasted its value into E2, Ctrl+Z cleared the paste and Ctrl+Y restored it.", nailExcel + "/projects/coffee-cart"),
-        course: rating("Unverified", "Fill and copy teaches Ctrl+D and Ctrl+R. A lesson on all four clipboard and history shortcuts remains unverified.", nailExcel + "/learn/fill-and-copy")
+        course: rating("Yes", "The Pro lesson “Copy, cut, paste and undo” has you copy B2:B6 into C2:C6 with Ctrl+C and Ctrl+V. Its note also lists Ctrl+X, Ctrl+Z and Ctrl+Y.", nailExcel + "/learn/clipboard-undo")
       }
     ]
   },
@@ -255,7 +255,7 @@ const features = [
         course: rating("Unverified", "The course catalogue lists formula lessons. A lesson on these formatting or table shortcuts remains unverified.", formulaStreak + "/learn")
       },
       {
-        simulator: rating("Limited", "The formatting lesson provides drills for Ctrl+B, Ctrl+I and Ctrl+U. Ctrl+T table creation remains unverified.", nailExcel + "/learn/bold-italic-underline"),
+        simulator: rating("Platform-specific yes", "The formatting lesson provides drills for Ctrl+B, Ctrl+I and Ctrl+U. In the Pro Excel tables lesson, with B3 selected, Ctrl+T opened Create Table and OK turned A1:E11 into a table with filter buttons.", nailExcel + "/learn/excel-tables"),
         course: rating("Yes", "Bold, italic and underline teaches all three text styles as keyboard toggles.", nailExcel + "/learn/bold-italic-underline")
       }
     ]
@@ -280,8 +280,8 @@ const features = [
         course: rating("Unverified", "A lesson teaching Windows ribbon KeyTips remains unverified in the published formula course.", formulaStreak + "/learn")
       },
       {
-        simulator: rating("No", "The linked worksheet has no Home ribbon or KeyTips overlay for the Paste sequence.", nailExcelShortcut),
-        course: rating("Unverified", "The shortcut trainer covers navigation, selection and AutoSum. A lesson on sequential ribbon KeyTips remains unverified.", nailExcel + "/excel-shortcuts-practice")
+        simulator: rating("Limited", "Worksheet-tools lessons show a Home ribbon with KeyTips on Windows. After copying A2 and moving to F2, Alt, H, V, P pasted the value. Alt, W, F, R also froze the top row. Other exercises have no ribbon, and macOS shows no KeyTips.", nailExcel + "/learn/freeze-panes"),
+        course: rating("Limited", "The worksheet-tools exercises we opened show the Windows KeyTips route, such as Alt, H, L, H, G for Greater Than. There is no lesson dedicated to KeyTips.", nailExcel + "/learn/cf-highlight-cells")
       }
     ]
   },
@@ -368,7 +368,11 @@ const features = [
     "Cell by Cell": exercise(cellByCell + "/lesson/conditional-formatting-basics",
       "Apply a highlight rule to a range in the worksheet.", "The conditional formatting track covers thresholds, duplicates, colour scales and formula rules."),
     "The Work Gym": exercise(workGym + "/excel/cf-formulas/",
-      "Apply a formula rule to highlight rows based on another column.", "The lesson teaches how references in a formatting rule change across a range.")
+      "Apply a formula rule to highlight rows based on another column.", "The lesson teaches how references in a formatting rule change across a range."),
+    "Nail Excel": {
+      simulator: rating("Yes", "In the Pro lesson, with D2:D13 selected, Home › Conditional Formatting › Highlight Cells Rules › Greater Than with 1000 highlighted the five invoices above 1,000.", nailExcel + "/learn/cf-highlight-cells"),
+      course: rating("Yes", "The syllabus lists two Pro lessons, “Highlight cells that matter” and “Top items, data bars and formula rules”. The first starts with Highlight Cells Rules.", nailExcel + "/learn/cf-top-bars-formulas")
+    }
   }),
   tool("Review · Protect a worksheet", {
     "The Work Gym": exercise(workGym + "/excel/protect-sheets/",
@@ -382,7 +386,9 @@ const features = [
     "Cell by Cell": exercise(cellByCell + "/lesson/freeze-panes",
       "Freeze the top row or both rows and columns while scrolling the sheet.", "The lesson uses a long table to teach how to keep headings in view."),
     "The Work Gym": exercise(workGym + "/excel/worksheets/",
-      "Choose Freeze Top Row to keep the header visible while scrolling.", "The worksheets lesson includes a task on freezing headers.")
+      "Choose Freeze Top Row to keep the header visible while scrolling.", "The worksheets lesson includes a task on freezing headers."),
+    "Nail Excel": exercise(nailExcel + "/learn/freeze-panes",
+      "Choose View › Freeze Panes › Freeze Top Row to keep the headings of a 31-row list in view.", "The Pro lesson’s note covers Freeze Top Row, Freeze First Column and freezing at the selected cell.")
   }),
   tool("View · Split the window", {
     "The Work Gym": { simulator: rating("No", "The View tab shows Split, but selecting it does not create independently scrollable panes.", workGym + "/playground/excel/") }
@@ -406,7 +412,10 @@ const features = [
     SheetTutor: exercise(sheetTutor + "/workshops/grid-basics",
       "Apply alignment, wrap and text rotation to selected cells.", "The workshop shows how wrapping affects row height."),
     "The Work Gym": exercise(workGym + "/excel/text-formatting/",
-      "Set horizontal alignment and wrap text in selected cells.", "The lesson covers left, centre and right alignment and wrapping long entries.")
+      "Set horizontal alignment and wrap text in selected cells.", "The lesson covers left, centre and right alignment and wrapping long entries."),
+    "Nail Excel": {
+      simulator: rating("Yes", "Worksheet-tools lessons show a Home ribbon with an Alignment group. In the freeze panes exercise, Alt, H, A, C centred A1 and Alt, H, W turned on Wrap Text.", nailExcel + "/learn/freeze-panes")
+    }
   }),
   tool("Home · Number formatting", {
     SheetTutor: exercise(sheetTutor + "/workshops/grid-basics",
@@ -428,7 +437,9 @@ const features = [
     "The Work Gym": {
       simulator: rating("Yes", "The Home tab provides Merge & Center, Merge Cells and Unmerge Cells for a selection.", workGym + "/playground/excel/"),
       course: rating("Yes", "The formatting lesson explains Merge & Center and which cell's value survives.", workGym + "/excel/text-formatting/")
-    }
+    },
+    "Nail Excel": exercise(nailExcel + "/learn/merge-cells",
+      "Merge & Center A1:E1, or merge two filled cells and accept the warning. Unmerge Cells restores separate cells.", "The Pro lesson starts with Merge & Center and notes that only the upper-left value survives a merge.")
   }),
   {
     topic: "Assessment", name: "Independent skill checks",
