@@ -10,6 +10,9 @@ const formulaEditingGroups = [
       ["intersection", "Intersect two references with Space", "Type = and click column A. If the editor cannot insert A:A, start a fresh draft and type =A:A. Press Space, then drag from A2 to B2. Inspect the draft before pressing Enter.", "The draft reads =A:A A2:B2. Enter returns the value of A2, the cell shared by both ranges."],
       ["column", "Click a column letter", "Type =COUNTIF( and click the A column letter.", "The draft reads =COUNTIF(A:A. Row 1 stays in view."],
       ["row", "Click a row number", "Type =COUNTIF( and click row number 1.", "The draft reads =COUNTIF(1:1."],
+      ...headerDrags.map(([id, name, gesture, range]) => [
+        id, name, "Type = in the formula bar. " + gesture, "Editing continues with the whole-row or whole-column reference " + range + "."
+      ]),
       ["double", "Double-click a reference", 'In =COUNTIF(A:A,"Jan"), double-click the colon in A:A in the formula bar.', "All three characters of A:A are selected."],
       ["inside", "Insert before a closing parenthesis", "Type =COUNTIF(), move the caret left once, then drag from A2 to A5.", "The draft reads =COUNTIF(A2:A5)."],
       ["replace", "Replace a selected argument", 'In =COUNTIF(A:A,"Jan"), highlight just A:A, then drag from B2 to B5.', 'The draft reads =COUNTIF(B2:B5,"Jan").'],

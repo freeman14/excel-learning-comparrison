@@ -178,6 +178,8 @@ function addFunctionResult(cell, name, record, site) {
 }
 
 function editingResult(site, group, id) {
+  const gestures = worksheetGestureRuns[site.name];
+  if (gestures?.references[id]) return [...gestures.references[id], gestures.surface, gestures.url, gestures.date];
   const followUp = formulaEditingFollowUps[id];
   const observation = followUp?.results[site.name];
   if (observation) return [...observation, followUp.date];
@@ -268,7 +270,7 @@ function addFormulaEditing(group, rankedSites) {
       cell.append(element("strong", status));
       notes.textContent = site.name === "SheetTutor" ? "See Worksheet references and Worksheet selection for the spot checks." : "No review recorded.";
       for (const [index, section] of formulaEditingGroups.entries()) {
-        const hasObservation = section.cases.some(([id]) => formulaEditingFollowUps[id]?.results[site.name]);
+        const hasObservation = section.cases.some(([id]) => editingResult(site, section, id)[0] !== status);
         subtotals[index].textContent = hasObservation ? "See case" : status;
       }
       continue;
@@ -288,25 +290,67 @@ function addFormulaEditing(group, rankedSites) {
       const reason = run.unavailable?.[section.name];
       if (reason) subtotal.append(element("span", reason, "cell-note"));
     }
-    if (scored) {
-      const percent = Math.round(100 * passed / scored);
-      cell.append(element("strong", percent + "% · " + passed + "/" + scored + " matched"));
-      const meter = element("meter");
-      meter.className = "editing-meter";
-      meter.max = scored;
-      meter.value = passed;
-      meter.setAttribute("aria-label", site.name + " formula editing fidelity");
-      cell.append(meter);
-    }
+    if (scored) addFidelityScore(cell, passed, scored, site.name + " formula editing fidelity");
     if (untested) cell.append(element("span", untested + " untested", "cell-note"));
     notes.append(element("p", "Typed reference check · " + run.engine, "cell-note"),
       formulaLink(run.surface + " · " + run.date, site.worksheet));
   }
 }
 
+function addFidelityScore(cell, passed, scored, label) {
+  const percent = Math.round(100 * passed / scored);
+  cell.append(element("strong", percent + "% · " + passed + "/" + scored + " matched"));
+  const meter = element("meter", "", "editing-meter");
+  meter.max = scored;
+  meter.value = passed;
+  meter.setAttribute("aria-label", label);
+  cell.append(meter);
+}
+
+function addWorksheetCheck(group, rankedSites, check) {
+  const { row, detail, heading } = featureRows(group, check.name, check.id, check.method);
+  heading.append(element("span", check.summary, "cell-note"));
+  const caseRows = check.cases.map(([id, name, expected]) => {
+    const test = group.insertRow();
+    test.id = check.id + "-" + id;
+    test.hidden = true;
+    const label = element("th", name);
+    label.scope = "row";
+    label.append(element("span", expected, "cell-note"));
+    test.append(label);
+    return test;
+  });
+  const disclosure = heading.querySelector("button");
+  disclosure.setAttribute("aria-controls", [detail, ...caseRows].map(tr => tr.id).join(" "));
+  disclosure.addEventListener("click", () => {
+    for (const test of caseRows) test.hidden = detail.hidden;
+  });
+  for (const site of rankedSites) {
+    const run = worksheetGestureRuns[site.name];
+    const notes = detail.insertCell();
+    const noMenu = check.results === "menu" && run?.noHeaderMenu;
+    if (noMenu) notes.append(element("p", noMenu));
+    if (run) notes.append(formulaLink(run.surface + " · " + run.date, run.url));
+    let passed = 0, scored = 0;
+    for (const [index, [id]] of check.cases.entries()) {
+      const [status, evidence] = run?.[check.results]?.[id] ?? [noMenu ? "Unavailable" : "Untested"];
+      const cell = caseRows[index].insertCell();
+      const styles = { Pass: "yes", Fail: "no", Unavailable: "no", Untested: "unverified" };
+      cell.append(element("span", status, "state " + styles[status]));
+      if (evidence) cell.append(element("span", evidence, "cell-note"));
+      if (status === "Pass") passed++;
+      if (status !== "Untested") scored++;
+    }
+    const cell = row.insertCell();
+    if (scored) addFidelityScore(cell, passed, scored, site.name + " " + check.name);
+    if (scored < caseRows.length) cell.append(element("span", (caseRows.length - scored) + " untested", "cell-note"));
+  }
+}
+
 function addFormulaComparison(group, rankedSites) {
   const breadth = featureRows(group, "Simulator breadth", "simulator-breadth");
   breadth.detail.cells[0].textContent = "0 stars for no worksheet, 1 for exercise sheets, 2 for a general playground with spreadsheet tools, 3 for an Excel-style ribbon with data import and reporting tools.";
+  for (const check of worksheetChecks) addWorksheetCheck(group, rankedSites, check);
   const intellisense = featureRows(group, "Formula IntelliSense", "formula-intellisense",
     "Yes means the editor suggested the tested function names, inserted a selection with Tab in both the cell and formula bar, and tracked the current argument in a nested formula. Limited means part of that worked. No means neither editor offered live suggestions or argument hints.");
   addFormulaEditing(group, rankedSites);
