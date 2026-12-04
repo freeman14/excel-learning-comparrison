@@ -8,7 +8,6 @@
   --home-bg: #edf3ec;
   --focus: #a04c09;
   --skip-bg: white;
-  --cta-bg: var(--green);
   --cta-hover: #104832;
   --cta-ink: white;
   --table-head: #203f33;
@@ -69,7 +68,7 @@ nav a:hover, nav a[aria-current] { color: var(--green); border-color: currentCol
 .intro { width: min(88%, 53rem); margin-inline: auto; padding-block: clamp(1rem, 3vh, 2rem) }
 .intro h1 { max-width: 19ch; font: 500 clamp(3rem, 7vw, 6rem)/1.02 Georgia, serif; letter-spacing: -.055em; text-wrap: balance }
 .intro > p { max-width: 55ch; margin-block: .75rem 1rem; color: var(--muted); font-size: clamp(1.08rem, 2vw, 1.28rem); line-height: 1.55 }
-.cta { display: inline-flex; gap: 1.25rem; align-items: center; padding: 1rem 1.4rem; background: var(--cta-bg); color: var(--cta-ink); border-radius: 5px; text-decoration: none; font-weight: 650 }
+.cta { display: inline-flex; gap: 1.25rem; align-items: center; padding: 1rem 1.4rem; background: var(--green); color: var(--cta-ink); border-radius: 5px; text-decoration: none; font-weight: 650 }
 .cta:hover { background: var(--cta-hover) }
 .choices { margin-top: clamp(1rem, 3vh, 2rem); border-top: 1px solid var(--line) }
 .choices h2 { margin: .75rem 0; font: 500 2.25rem/1.15 Georgia, serif; letter-spacing: -.035em }

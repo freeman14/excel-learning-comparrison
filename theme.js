@@ -5,11 +5,13 @@
   let selectedTheme;
   let toggle;
 
-  try {
-    const savedTheme = localStorage.getItem(storageKey);
-    if (savedTheme === "light" || savedTheme === "dark") selectedTheme = savedTheme;
-  } catch {
-    // The toggle still works if the browser blocks storage.
+  function readTheme() {
+    try {
+      const savedTheme = localStorage.getItem(storageKey);
+      selectedTheme = savedTheme === "light" || savedTheme === "dark" ? savedTheme : undefined;
+    } catch {
+      // The toggle still works if the browser blocks storage.
+    }
   }
 
   function applyTheme() {
@@ -19,8 +21,15 @@
   }
 
   // Set the theme before the stylesheet loads so a saved choice applies on first paint.
+  readTheme();
   applyTheme();
   systemTheme.addEventListener("change", applyTheme);
+  window.addEventListener("pageshow", event => {
+    if (event.persisted) {
+      readTheme();
+      applyTheme();
+    }
+  });
 
   document.addEventListener("DOMContentLoaded", () => {
     toggle = document.querySelector(".theme-toggle");
