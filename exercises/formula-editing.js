@@ -45,6 +45,8 @@ const formulaEditingGroups = [
   }
 ];
 
+const nailExcelTableEvidence = ["Excel tables · exercise 1", nailExcelTables, "2026-12-09"];
+
 const formulaEditingRuns = {
   "The Work Gym": {
     date: "2026-11-30",
@@ -121,8 +123,8 @@ const formulaEditingRuns = {
   "Nail Excel": {
     date: "2026-12-03",
     surface: "SUMIF & SUMIFS practice · F2",
-    engine: 'In the Coffee Cart project, =SUM(Sales[Units]) was rejected with “Excel doesn’t understand "[" here.”',
-    unavailable: { "Excel tables": "The tested exercise and Coffee Cart project offer no Create Table command. Ctrl+T did not create a table in the project." },
+    engine: "We made A1:B5 into Table1. Typing =COUNTA(Table1[Order]) in F2 returned 4.",
+    engineSource: nailExcelTableEvidence,
     results: {
       point: ["Pass", "=COUNTIF(A2"],
       drag: ["Pass", "=COUNTIF(A2:A5"],
@@ -134,7 +136,15 @@ const formulaEditingRuns = {
       openReplace: ["Fail", "The editor tried to commit the original draft, showed a missing closing bracket error and selected A4."],
       middle: ["Pass", "=IF(1,B2,0)"],
       lookup: ["Fail", 'Clicking the column headers left the draft at =XLOOKUP("Jan", with no lookup arrays.'],
-      close: ["Fail", "Enter produced a missing closing bracket error. The cell kept the incomplete text and the formula bar was blank after reselecting it."]
+      close: ["Fail", "Enter produced a missing closing bracket error. The cell kept the incomplete text and the formula bar was blank after reselecting it."],
+      edge: ["Fail", "Clicking the top edge of the Order header inserted A1.", ...nailExcelTableEvidence],
+      structuredDrag: ["Fail", "Dragging the four Order values inserted A2:A5.", ...nailExcelTableEvidence],
+      suggest: ["Fail", "Table1 had Order and Rep headers. Typing =COUNTA(Table1[R offered no Rep suggestion. Tab left the draft unchanged.", ...nailExcelTableEvidence],
+      growDown: ["Pass", "Entering Apr below the Region column increased ROWS(Table2[Region]) from 10 to 11.", ...nailExcelTableEvidence],
+      growHeader: ["Untested", "Entering Amount renamed a column added by a previous test. Automatic expansion from a header still needs a fresh table.", ...nailExcelTableEvidence],
+      growFormula: ["Pass", "Entering a formula in blank F7, next to the table in C:E, created Column1 in F1. COLUMNS(Table2[#All]) returned 4.", ...nailExcelTableEvidence],
+      currentRow: ["Fail", "In the Amount column, clicking E2 and typing *20 gave =E2*20.", ...nailExcelTableEvidence],
+      fill: ["Fail", "The formula returned 25,000 in F2. F3:F12 stayed blank and F3 had no formula.", ...nailExcelTableEvidence]
     }
   }
 };

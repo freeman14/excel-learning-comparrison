@@ -6,6 +6,7 @@ const formulaStreak = "https://formulastreak.com";
 const nailExcel = "https://nailexcel.com";
 const nailExcelShortcut = nailExcel + "/learn/move-like-a-pro?ex=jump-to-edge";
 const nailExcelFormula = nailExcel + "/sumif-practice";
+const nailExcelTables = nailExcel + "/learn/excel-tables?ex=table-ctrl-t";
 const makerNotes = "https://github.com/sancarn/awesome-excel/pull/57";
 
 const sites = [
@@ -87,8 +88,8 @@ const sites = [
     },
     worksheet: nailExcelFormula, curriculum: nailExcel + "/learn",
     pricing: {
-      date: "4 Dec 2026",
-      free: "Any three exercises without an account and ten with a free account, the Coffee Cart project, standalone drills and two timed tests.",
+      date: "9 Dec 2026",
+      free: "Three exercises from any lesson without an account, or ten total with a free account. Coffee Cart, standalone drills and two timed tests are also free.",
       plans: [["Pro", "$19.99/month, $59.99/year or $199 for lifetime access."]],
       source: nailExcel + "/pricing"
     }
@@ -206,7 +207,7 @@ const features = [
       ["No", "Compact worksheet toolbar", "The playground groups actions such as Bold, Sort, Table and Chart in a toolbar. It does not reproduce the desktop ribbon tabs.", cellByCell + "/playground"],
       ["Limited", "Excel-style ribbon simulator", "The playground includes Home, Insert, Page Layout, Formulas, Data, Review, View, Automate and Developer tabs. It is the closest match here for learning where commands live. Complete desktop command coverage is unverified.", workGym + "/playground/excel/"],
       ["No", "Formula bar and grid", "The first lesson provides a formula bar and selectable cells. There are no desktop ribbon tabs in that practice sheet.", formulaStreak + "/learn/first-formula"],
-      ["No", "Exercise grid and formula bar", "The linked drill shows a worksheet, formula bar and exercise controls. It has no Windows Excel ribbon tabs.", nailExcelShortcut]
+      ["Limited", "Partial ribbon in worksheet-tools lessons", "The freeze panes lesson shows groups for Font, Alignment, Styles and View, with Windows KeyTips for several commands. The worksheet uses a single toolbar.", nailExcel + "/learn/freeze-panes"]
     ]
   },
   {
@@ -230,7 +231,7 @@ const features = [
       },
       {
         simulator: rating("Yes", "In the Coffee Cart project, Ctrl+C copied D2, Ctrl+V pasted its value into E2, Ctrl+Z cleared the paste and Ctrl+Y restored it.", nailExcel + "/projects/coffee-cart"),
-        course: rating("Yes", "The Pro lesson “Copy, cut, paste and undo” has you copy B2:B6 into C2:C6 with Ctrl+C and Ctrl+V. Its note also lists Ctrl+X, Ctrl+Z and Ctrl+Y.", nailExcel + "/learn/clipboard-undo")
+        course: rating("Yes", "The “Copy, cut, paste and undo” lesson asks you to copy B2:B6 into C2:C6 with Ctrl+C and Ctrl+V. Its note also lists Ctrl+X, Ctrl+Z and Ctrl+Y.", nailExcel + "/learn/clipboard-undo")
       }
     ]
   },
@@ -255,8 +256,8 @@ const features = [
         course: rating("Unverified", "The course catalogue lists formula lessons. A lesson on these formatting or table shortcuts remains unverified.", formulaStreak + "/learn")
       },
       {
-        simulator: rating("Platform-specific yes", "The formatting lesson provides drills for Ctrl+B, Ctrl+I and Ctrl+U. In the Pro Excel tables lesson, with B3 selected, Ctrl+T opened Create Table and OK turned A1:E11 into a table with filter buttons.", nailExcel + "/learn/excel-tables"),
-        course: rating("Yes", "Bold, italic and underline teaches all three text styles as keyboard toggles.", nailExcel + "/learn/bold-italic-underline")
+        simulator: rating("Platform-specific yes", "The formatting lesson provides drills for Ctrl+B, Ctrl+I and Ctrl+U. With B3 selected, an automated Ctrl+T keypress reached the grid in T3 Code’s Chromium preview on Windows and opened Create Table for A1:E11. In a regular Brave tab on Windows, Ctrl+T opened a browser tab. Format as Table opens the dialog from the toolbar.", nailExcelTables),
+        course: rating("Yes", "The Excel tables lesson teaches Ctrl+T. The Bold, italic and underline lesson teaches the three text styles as keyboard toggles.", nailExcelTables)
       }
     ]
   },
@@ -280,8 +281,8 @@ const features = [
         course: rating("Unverified", "A lesson teaching Windows ribbon KeyTips remains unverified in the published formula course.", formulaStreak + "/learn")
       },
       {
-        simulator: rating("Limited", "Worksheet-tools lessons show a Home ribbon with KeyTips on Windows. After copying A2 and moving to F2, Alt, H, V, P pasted the value. Alt, W, F, R also froze the top row. Other exercises have no ribbon, and macOS shows no KeyTips.", nailExcel + "/learn/freeze-panes"),
-        course: rating("Limited", "The worksheet-tools exercises we opened show the Windows KeyTips route, such as Alt, H, L, H, G for Greater Than. There is no lesson dedicated to KeyTips.", nailExcel + "/learn/cf-highlight-cells")
+        simulator: rating("Limited", "Worksheet-tools lessons show a Home ribbon with KeyTips on Windows. After copying A2 and moving to F2, Alt, H, V, P pasted the value. Alt, W, F, R also froze the top row. The lesson presents these as Windows shortcuts, and the standalone SUMIF grid has no ribbon.", nailExcel + "/learn/freeze-panes"),
+        course: rating("Limited", "The worksheet-tools lesson teaches Alt, H, L, H, G for Greater Than alongside the invoice formatting exercise.", nailExcel + "/learn/cf-highlight-cells")
       }
     ]
   },
@@ -388,7 +389,7 @@ const features = [
     "The Work Gym": exercise(workGym + "/excel/worksheets/",
       "Choose Freeze Top Row to keep the header visible while scrolling.", "The worksheets lesson includes a task on freezing headers."),
     "Nail Excel": exercise(nailExcel + "/learn/freeze-panes",
-      "Choose View › Freeze Panes › Freeze Top Row to keep the headings of a 31-row list in view.", "The Pro lesson’s note covers Freeze Top Row, Freeze First Column and freezing at the selected cell.")
+      "In a 31-row staff list, Alt, W, F, R applied Freeze Top Row through the View commands.", "The Pro lesson’s note covers Freeze Top Row, Freeze First Column and freezing at the selected cell.")
   }),
   tool("View · Split the window", {
     "The Work Gym": { simulator: rating("No", "The View tab shows Split, but selecting it does not create independently scrollable panes.", workGym + "/playground/excel/") }
